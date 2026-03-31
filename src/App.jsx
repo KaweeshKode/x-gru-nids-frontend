@@ -1,5 +1,14 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Activity, AlertTriangle } from "lucide-react";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+} from "recharts";
 import "./App.css";
 
 import UploadPanel from "./components/UploadPanel";
@@ -141,13 +150,18 @@ function App() {
     working = working.filter((row) => row.alert_score >= minAlertScore);
 
     working.sort((a, b) => {
-      if (sortMode === "attack_prob")
+      if (sortMode === "attack_prob") {
         return b.probability_attack - a.probability_attack;
-      if (sortMode === "alert_score") return b.alert_score - a.alert_score;
+      }
+      if (sortMode === "alert_score") {
+        return b.alert_score - a.alert_score;
+      }
       const severityDiff =
         severityOrder[a.predicted_label_name] -
         severityOrder[b.predicted_label_name];
-      if (severityDiff !== 0) return severityDiff;
+      if (severityDiff !== 0) {
+        return severityDiff;
+      }
       return b.alert_score - a.alert_score;
     });
 
@@ -186,6 +200,10 @@ function App() {
       setError(message);
       setSummary(null);
       setResults([]);
+      setGlobalXai({ flat_features: [], base_features: [] });
+      setXaiQuality(null);
+      setForensicSummary(null);
+      setForensicCases([]);
     } finally {
       setLoading(false);
     }
@@ -386,7 +404,7 @@ function App() {
                   />
                 </div>
 
-                <div style={{ marginTop: "20px" }}>
+                <div style={{ marginBottom: "20px" }}>
                   <GlobalInsightsPanel
                     summary={summary}
                     globalXai={globalXai}
@@ -395,13 +413,10 @@ function App() {
 
                 <div style={cardStyle}>
                   <h3 style={{ marginTop: 0, color: "#22365d" }}>
-                    4. Current upload overview
+                    5. Current upload overview
                   </h3>
                   <div style={{ height: "260px" }}>
-                    {/* Keep chart inline here to avoid over-splitting for now */}
-                    <GlobalOverviewChart
-                      overviewChartData={overviewChartData}
-                    />
+                    <GlobalOverviewChart overviewChartData={overviewChartData} />
                   </div>
                 </div>
               </>
@@ -437,15 +452,6 @@ function App() {
   );
 }
 
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  CartesianGrid,
-} from "recharts";
 function GlobalOverviewChart({ overviewChartData }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
