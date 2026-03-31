@@ -66,7 +66,17 @@ export default function ForensicReportsPanel({
                 <div key={item.case_id} style={forensicCaseStyle(item.predicted_label_name)}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", marginBottom: "8px", flexWrap: "wrap" }}>
                     <strong>{item.case_id}</strong>
-                    <span style={{ fontWeight: 700, color: item.predicted_label_name === "attack" ? "#b91c1c" : "#b45309" }}>
+                    <span
+                      style={{
+                        fontWeight: 700,
+                        color:
+                          item.predicted_label_name === "attack"
+                            ? "#ff8ea4"
+                            : item.predicted_label_name === "suspicious"
+                              ? "#ffd18c"
+                              : "#78efe0",
+                      }}
+                    >
                       {item.predicted_label_name}
                     </span>
                   </div>

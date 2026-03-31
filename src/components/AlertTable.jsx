@@ -46,9 +46,14 @@ export default function AlertTable({
                       ? "rgba(88, 20, 34, 0.46)"
                       : row.predicted_label_name === "suspicious"
                       ? "rgba(84, 55, 12, 0.42)"
-                      : "rgba(10, 31, 68, 0.55)",
+                      : "rgba(8, 58, 69, 0.4)",
                   borderBottom: "1px solid rgba(69, 116, 200, 0.2)",
-                  boxShadow: row.predicted_label_name === "attack" ? "inset 3px 0 0 #ff5a72" : row.predicted_label_name === "suspicious" ? "inset 3px 0 0 #ffb547" : "inset 3px 0 0 #27d3ff",
+                  boxShadow:
+                    row.predicted_label_name === "attack"
+                      ? "inset 3px 0 0 #ff5a72"
+                      : row.predicted_label_name === "suspicious"
+                        ? "inset 3px 0 0 #ffb547"
+                        : "inset 3px 0 0 #29d3c0",
                 }}
               >
                 <td style={tableCellStyle}>#{row.window_id}</td>

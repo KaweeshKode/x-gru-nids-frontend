@@ -603,11 +603,15 @@ const forensicCaseStyle = (label) => ({
   border:
     label === "attack"
       ? "1px solid rgba(255, 93, 117, 0.5)"
-      : "1px solid rgba(255, 181, 71, 0.45)",
+      : label === "suspicious"
+        ? "1px solid rgba(255, 181, 71, 0.45)"
+        : "1px solid rgba(41, 211, 192, 0.45)",
   background:
     label === "attack"
       ? "rgba(76, 18, 31, 0.5)"
-      : "rgba(70, 43, 8, 0.46)",
+      : label === "suspicious"
+        ? "rgba(70, 43, 8, 0.46)"
+        : "rgba(7, 60, 70, 0.42)",
   borderRadius: "12px",
   padding: "14px",
   marginBottom: "12px",

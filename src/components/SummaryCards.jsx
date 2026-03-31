@@ -3,6 +3,7 @@ import React from "react";
 function MetricCard({ summaryCardStyle, title, value, hint }) {
   const isAttack = title === "Attack";
   const isSuspicious = title === "Suspicious";
+  const isNormal = title === "Normal";
   const isFocus = title === "Suspicious + Attack";
 
   return (
@@ -16,6 +17,8 @@ function MetricCard({ summaryCardStyle, title, value, hint }) {
           ? "rgba(255, 100, 124, 0.5)"
           : isSuspicious
             ? "rgba(255, 185, 82, 0.46)"
+            : isNormal
+              ? "rgba(41, 211, 192, 0.5)"
             : isFocus
               ? "rgba(73, 197, 255, 0.55)"
               : summaryCardStyle.border,
@@ -29,7 +32,13 @@ function MetricCard({ summaryCardStyle, title, value, hint }) {
         style={{
           fontSize: "30px",
           fontWeight: 700,
-          color: isAttack ? "#ff8ea4" : isSuspicious ? "#ffd18c" : "#ecf4ff",
+          color: isAttack
+            ? "#ff8ea4"
+            : isSuspicious
+              ? "#ffd18c"
+              : isNormal
+                ? "#78efe0"
+                : "#ecf4ff",
         }}
       >
         {value ?? "—"}
