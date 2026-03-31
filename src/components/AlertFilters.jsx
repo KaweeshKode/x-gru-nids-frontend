@@ -1,0 +1,63 @@
+import React from "react";
+import { Filter, Search } from "lucide-react";
+
+export default function AlertFilters({
+  labelFilter,
+  setLabelFilter,
+  searchText,
+  setSearchText,
+  minAlertScore,
+  setMinAlertScore,
+  sortMode,
+  setSortMode,
+  filterBlockStyle,
+  plainInputStyle,
+  plainSelectStyle,
+}) {
+  return (
+    <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "14px" }}>
+      <div style={filterBlockStyle}>
+        <Filter size={16} />
+        <select value={labelFilter} onChange={(e) => setLabelFilter(e.target.value)} style={plainSelectStyle}>
+          <option value="suspicious_attack">Suspicious + attack</option>
+          <option value="all">All</option>
+          <option value="attack">Attack only</option>
+          <option value="suspicious">Suspicious only</option>
+          <option value="normal">Normal only</option>
+        </select>
+      </div>
+
+      <div style={filterBlockStyle}>
+        <Search size={16} />
+        <input
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+          placeholder="Search window or row"
+          style={plainInputStyle}
+        />
+      </div>
+
+      <div style={filterBlockStyle}>
+        <span style={{ fontSize: "13px" }}>Min alert</span>
+        <input
+          type="number"
+          min="0"
+          max="1"
+          step="0.05"
+          value={minAlertScore}
+          onChange={(e) => setMinAlertScore(Number(e.target.value || 0))}
+          style={{ ...plainInputStyle, width: "70px" }}
+        />
+      </div>
+
+      <div style={filterBlockStyle}>
+        <span style={{ fontSize: "13px" }}>Sort</span>
+        <select value={sortMode} onChange={(e) => setSortMode(e.target.value)} style={plainSelectStyle}>
+          <option value="severity">Severity</option>
+          <option value="alert_score">Alert score</option>
+          <option value="attack_prob">Attack probability</option>
+        </select>
+      </div>
+    </div>
+  );
+}
