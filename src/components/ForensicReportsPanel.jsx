@@ -3,9 +3,9 @@ import React from "react";
 function MetricCard({ summaryCardStyle, title, value, hint }) {
   return (
     <div style={summaryCardStyle}>
-      <div style={{ color: "#64748b", marginBottom: "6px" }}>{title}</div>
+      <div style={{ color: "#94a3b8", marginBottom: "6px" }}>{title}</div>
       <div style={{ fontSize: "28px", fontWeight: 700 }}>{value ?? "—"}</div>
-      {hint ? <div style={{ marginTop: "6px", color: "#64748b", fontSize: "13px" }}>{hint}</div> : null}
+      {hint ? <div style={{ marginTop: "6px", color: "#94a3b8", fontSize: "13px" }}>{hint}</div> : null}
     </div>
   );
 }
@@ -23,8 +23,8 @@ export default function ForensicReportsPanel({
   if (!summary) {
     return (
       <div style={cardStyle}>
-        <h3 style={{ marginTop: 0, color: "#22365d" }}>Forensic Cases</h3>
-        <p style={{ color: "#64748b", marginBottom: 0 }}>
+        <h3 style={{ marginTop: 0, color: "#e2e8f0" }}>Forensic Cases</h3>
+        <p style={{ color: "#94a3b8", marginBottom: 0 }}>
           Upload a CSV to build forensic cases for the current analysis.
         </p>
       </div>
@@ -44,7 +44,7 @@ export default function ForensicReportsPanel({
 
       <div style={{ display: "grid", gridTemplateColumns: "0.75fr 1.25fr", gap: "20px" }}>
         <div style={cardStyle}>
-          <h3 style={{ marginTop: 0, color: "#22365d" }}>Top shared indicators</h3>
+          <h3 style={{ marginTop: 0, color: "#e2e8f0" }}>Top shared indicators</h3>
           {forensicSummary?.top_shared_indicators?.length ? (
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               {forensicSummary.top_shared_indicators.map((item) => (
@@ -54,12 +54,12 @@ export default function ForensicReportsPanel({
               ))}
             </div>
           ) : (
-            <p style={{ color: "#64748b" }}>Shared forensic indicators are not available yet.</p>
+            <p style={{ color: "#94a3b8" }}>Shared forensic indicators are not available yet.</p>
           )}
         </div>
 
         <div style={cardStyle}>
-          <h3 style={{ marginTop: 0, color: "#22365d" }}>Priority forensic cases</h3>
+          <h3 style={{ marginTop: 0, color: "#e2e8f0" }}>Priority forensic cases</h3>
           {forensicCases.length ? (
             <div style={{ maxHeight: "540px", overflow: "auto" }}>
               {forensicCases.map((item) => (
@@ -80,19 +80,19 @@ export default function ForensicReportsPanel({
                       {item.predicted_label_name}
                     </span>
                   </div>
-                  <div style={{ color: "#52637a", marginBottom: "8px" }}>
+                  <div style={{ color: "#94a3b8", marginBottom: "8px" }}>
                     Sample row: {item.sample_row_index} · Attack prob: {(item.probability_attack * 100).toFixed(1)}%
                   </div>
                   <div style={{ marginBottom: "8px", lineHeight: 1.5 }}>{item.plain_language_explanation}</div>
-                  <div style={{ color: "#0f1c3f", fontWeight: 600, marginBottom: "6px" }}>
+                  <div style={{ color: "#e2e8f0", fontWeight: 600, marginBottom: "6px" }}>
                     Recommendation: {item.analyst_recommendation}
                   </div>
-                  <div style={{ color: "#64748b", fontSize: "13px" }}>{item.explanation_quality_summary}</div>
+                  <div style={{ color: "#94a3b8", fontSize: "13px" }}>{item.explanation_quality_summary}</div>
                 </div>
               ))}
             </div>
           ) : (
-            <p style={{ color: "#64748b" }}>Forensic case summaries are not available yet.</p>
+            <p style={{ color: "#94a3b8" }}>Forensic case summaries are not available yet.</p>
           )}
         </div>
       </div>
