@@ -15,9 +15,9 @@ export default function AlertFilters({
   plainSelectStyle,
 }) {
   return (
-    <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "14px" }}>
+    <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "16px" }}>
       <div style={filterBlockStyle}>
-        <Filter size={16} />
+        <Filter size={16} color="#7ec8ff" />
         <select value={labelFilter} onChange={(e) => setLabelFilter(e.target.value)} style={plainSelectStyle}>
           <option value="suspicious_attack">Suspicious + attack</option>
           <option value="all">All</option>
@@ -28,7 +28,7 @@ export default function AlertFilters({
       </div>
 
       <div style={filterBlockStyle}>
-        <Search size={16} />
+        <Search size={16} color="#7ec8ff" />
         <input
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}
@@ -38,7 +38,7 @@ export default function AlertFilters({
       </div>
 
       <div style={filterBlockStyle}>
-        <span style={{ fontSize: "13px" }}>Min alert</span>
+        <span style={{ fontSize: "12px", letterSpacing: "0.45px", textTransform: "uppercase", color: "#9eb5d7" }}>Min alert</span>
         <input
           type="number"
           min="0"
@@ -46,12 +46,12 @@ export default function AlertFilters({
           step="0.05"
           value={minAlertScore}
           onChange={(e) => setMinAlertScore(Number(e.target.value || 0))}
-          style={{ ...plainInputStyle, width: "70px" }}
+          style={{ ...plainInputStyle, width: "70px", fontWeight: 600 }}
         />
       </div>
 
       <div style={filterBlockStyle}>
-        <span style={{ fontSize: "13px" }}>Sort</span>
+        <span style={{ fontSize: "12px", letterSpacing: "0.45px", textTransform: "uppercase", color: "#9eb5d7" }}>Sort</span>
         <select value={sortMode} onChange={(e) => setSortMode(e.target.value)} style={plainSelectStyle}>
           <option value="severity">Severity</option>
           <option value="alert_score">Alert score</option>

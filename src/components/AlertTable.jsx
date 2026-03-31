@@ -9,10 +9,18 @@ export default function AlertTable({
   primarySmallButtonStyle,
 }) {
   return (
-    <div style={{ maxHeight: "620px", overflow: "auto" }}>
+    <div
+      style={{
+        maxHeight: "620px",
+        overflow: "auto",
+        borderRadius: "14px",
+        border: "1px solid rgba(69, 124, 228, 0.3)",
+        background: "rgba(8, 18, 42, 0.78)",
+      }}
+    >
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "14px" }}>
         <thead>
-          <tr style={{ background: "#edf4ff" }}>
+          <tr style={{ background: "transparent" }}>
             <th style={tableHeaderStyle}>Window</th>
             <th style={tableHeaderStyle}>Last row</th>
             <th style={tableHeaderStyle}>Prediction</th>
@@ -35,11 +43,12 @@ export default function AlertTable({
                 style={{
                   background:
                     row.predicted_label_name === "attack"
-                      ? "#fff3f3"
+                      ? "rgba(88, 20, 34, 0.46)"
                       : row.predicted_label_name === "suspicious"
-                      ? "#fff8eb"
-                      : "white",
-                  borderBottom: "1px solid #e5e7eb",
+                      ? "rgba(84, 55, 12, 0.42)"
+                      : "rgba(10, 31, 68, 0.55)",
+                  borderBottom: "1px solid rgba(69, 116, 200, 0.2)",
+                  boxShadow: row.predicted_label_name === "attack" ? "inset 3px 0 0 #ff5a72" : row.predicted_label_name === "suspicious" ? "inset 3px 0 0 #ffb547" : "inset 3px 0 0 #27d3ff",
                 }}
               >
                 <td style={tableCellStyle}>#{row.window_id}</td>
@@ -55,7 +64,7 @@ export default function AlertTable({
                       Explain
                     </button>
                   ) : (
-                    <span style={{ color: "#94a3b8" }}>—</span>
+                    <span style={{ color: "#7f95b8" }}>—</span>
                   )}
                 </td>
               </tr>

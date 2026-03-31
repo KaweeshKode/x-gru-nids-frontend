@@ -1,11 +1,40 @@
 import React from "react";
 
 function MetricCard({ summaryCardStyle, title, value, hint }) {
+  const isAttack = title === "Attack";
+  const isSuspicious = title === "Suspicious";
+  const isFocus = title === "Suspicious + Attack";
+
   return (
-    <div style={summaryCardStyle}>
-      <div style={{ color: "#64748b", marginBottom: "6px" }}>{title}</div>
-      <div style={{ fontSize: "28px", fontWeight: 700 }}>{value ?? "—"}</div>
-      {hint ? <div style={{ marginTop: "6px", color: "#64748b", fontSize: "13px" }}>{hint}</div> : null}
+    <div
+      style={{
+        ...summaryCardStyle,
+        background: isFocus
+          ? "linear-gradient(165deg, rgba(12, 39, 83, 0.95), rgba(8, 24, 55, 0.9))"
+          : summaryCardStyle.background,
+        borderColor: isAttack
+          ? "rgba(255, 100, 124, 0.5)"
+          : isSuspicious
+            ? "rgba(255, 185, 82, 0.46)"
+            : isFocus
+              ? "rgba(73, 197, 255, 0.55)"
+              : summaryCardStyle.border,
+        boxShadow: isFocus
+          ? "0 14px 30px rgba(2, 7, 24, 0.5), inset 0 1px 0 rgba(128, 186, 255, 0.16), 0 0 24px rgba(45, 197, 255, 0.2)"
+          : summaryCardStyle.boxShadow,
+      }}
+    >
+      <div style={{ color: "#9bb2d5", marginBottom: "8px", fontSize: "12px", letterSpacing: "0.45px", textTransform: "uppercase" }}>{title}</div>
+      <div
+        style={{
+          fontSize: "30px",
+          fontWeight: 700,
+          color: isAttack ? "#ff8ea4" : isSuspicious ? "#ffd18c" : "#ecf4ff",
+        }}
+      >
+        {value ?? "—"}
+      </div>
+      {hint ? <div style={{ marginTop: "6px", color: "#89a4cb", fontSize: "13px" }}>{hint}</div> : null}
     </div>
   );
 }

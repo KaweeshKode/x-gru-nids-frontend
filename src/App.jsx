@@ -32,10 +32,13 @@ import {
 
 const cardStyle = {
   padding: "18px",
-  borderRadius: "16px",
-  border: "1px solid #d9e2ef",
-  background: "#ffffff",
-  boxShadow: "0 6px 18px rgba(12, 38, 84, 0.08)",
+  borderRadius: "18px",
+  border: "1px solid rgba(70, 123, 224, 0.35)",
+  background: "rgba(12, 27, 60, 0.84)",
+  boxShadow:
+    "0 14px 34px rgba(2, 7, 24, 0.45), inset 0 1px 0 rgba(123, 181, 255, 0.08)",
+  backdropFilter: "blur(10px)",
+  color: "#e8f1ff",
 };
 
 const summaryCardStyle = {
@@ -45,12 +48,17 @@ const summaryCardStyle = {
 };
 
 const tabButtonBase = {
-  border: "1px solid #d9e2ef",
-  borderRadius: "10px",
-  padding: "10px 14px",
-  background: "white",
+  border: "1px solid rgba(72, 126, 230, 0.38)",
+  borderRadius: "12px",
+  padding: "11px 16px",
+  background: "rgba(10, 23, 52, 0.82)",
   cursor: "pointer",
   fontWeight: 600,
+  fontSize: "13px",
+  letterSpacing: "0.2px",
+  color: "#c9ddff",
+  boxShadow: "inset 0 1px 0 rgba(120, 173, 255, 0.12)",
+  transition: "all 160ms ease",
 };
 
 const severityOrder = { attack: 0, suspicious: 1, normal: 2 };
@@ -240,20 +248,29 @@ function App() {
     <div
       style={{
         minHeight: "100vh",
-        background: "#f4f7fb",
-        color: "#1f2937",
+        background:
+          "radial-gradient(1200px 520px at 90% -10%, rgba(18, 121, 250, 0.16), transparent 60%), radial-gradient(760px 420px at 8% 0%, rgba(40, 217, 255, 0.1), transparent 55%), linear-gradient(165deg, #050b1f 0%, #0a1433 45%, #070f27 100%)",
+        color: "#e8f1ff",
         fontFamily: "Arial, sans-serif",
       }}
     >
-      <div style={{ maxWidth: "1440px", margin: "0 auto", padding: "24px" }}>
+      <div style={{ maxWidth: "1440px", margin: "0 auto", padding: "28px 24px 32px" }}>
         <header
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             gap: "16px",
-            marginBottom: "22px",
+            marginBottom: "20px",
             flexWrap: "wrap",
+            padding: "16px 18px",
+            borderRadius: "18px",
+            border: "1px solid rgba(69, 122, 230, 0.36)",
+            background:
+              "linear-gradient(180deg, rgba(10, 24, 55, 0.88), rgba(9, 20, 45, 0.82))",
+            boxShadow:
+              "0 14px 34px rgba(2, 7, 24, 0.45), inset 0 1px 0 rgba(124, 179, 255, 0.1)",
+            backdropFilter: "blur(8px)",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
@@ -262,19 +279,23 @@ function App() {
                 width: "52px",
                 height: "52px",
                 borderRadius: "14px",
-                background: "#e8f1ff",
+                background:
+                  "linear-gradient(145deg, rgba(18, 57, 125, 0.8), rgba(10, 25, 56, 0.9))",
+                border: "1px solid rgba(63, 124, 235, 0.48)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
+                boxShadow:
+                  "0 0 0 1px rgba(43, 151, 255, 0.2), 0 0 20px rgba(39, 209, 255, 0.26)",
               }}
             >
-              <Activity size={28} color="#0b63ce" />
+              <Activity size={28} color="#27d3ff" />
             </div>
             <div>
-              <h1 style={{ margin: 0, color: "#0f1c3f" }}>
+              <h1 style={{ margin: 0, color: "#eaf3ff", letterSpacing: "0.2px" }}>
                 X-GRU SOC Analyst Dashboard
               </h1>
-              <p style={{ margin: "4px 0 0", color: "#52637a" }}>
+              <p style={{ margin: "4px 0 0", color: "#9ab1d6" }}>
                 Triage suspicious traffic, inspect SHAP/LIME reasons, and review
                 forensic trust indicators.
               </p>
@@ -282,12 +303,21 @@ function App() {
           </div>
 
           <div
-            style={{ ...cardStyle, padding: "12px 16px", minWidth: "240px" }}
+            style={{
+              ...cardStyle,
+              padding: "12px 16px",
+              minWidth: "240px",
+              border: "1px solid rgba(70, 143, 255, 0.45)",
+              background:
+                "linear-gradient(160deg, rgba(12, 34, 74, 0.92), rgba(9, 22, 50, 0.9))",
+              boxShadow:
+                "0 14px 30px rgba(2, 7, 24, 0.5), inset 0 1px 0 rgba(125, 184, 255, 0.13), 0 0 26px rgba(39, 149, 255, 0.16)",
+            }}
           >
-            <div style={{ color: "#64748b", fontSize: "13px" }}>
+            <div style={{ color: "#9ab1d6", fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
               Model status
             </div>
-            <div style={{ fontWeight: 700, marginTop: "4px" }}>
+            <div style={{ fontWeight: 700, marginTop: "6px", color: "#eef5ff" }}>
               {modelInfo
                 ? `Ready · ${modelInfo.feature_count} features · seq ${modelInfo.sequence_length}`
                 : "Loading model info..."}
@@ -300,7 +330,12 @@ function App() {
             display: "flex",
             gap: "10px",
             flexWrap: "wrap",
-            marginBottom: "18px",
+            marginBottom: "20px",
+            padding: "8px",
+            borderRadius: "14px",
+            border: "1px solid rgba(67, 118, 218, 0.3)",
+            background: "rgba(8, 19, 45, 0.68)",
+            boxShadow: "inset 0 1px 0 rgba(120, 178, 255, 0.08)",
           }}
         >
           {[
@@ -313,9 +348,19 @@ function App() {
               onClick={() => setActiveTab(key)}
               style={{
                 ...tabButtonBase,
-                background: activeTab === key ? "#0b63ce" : "white",
-                color: activeTab === key ? "white" : "#1f2937",
-                borderColor: activeTab === key ? "#0b63ce" : "#d9e2ef",
+                background:
+                  activeTab === key
+                    ? "linear-gradient(135deg, #28b4ff, #27e2ff)"
+                    : "rgba(10, 23, 52, 0.82)",
+                color: activeTab === key ? "#02132f" : "#c9ddff",
+                borderColor:
+                  activeTab === key
+                    ? "rgba(96, 224, 255, 0.92)"
+                    : "rgba(72, 126, 230, 0.38)",
+                boxShadow:
+                  activeTab === key
+                    ? "0 0 0 1px rgba(71, 206, 255, 0.52), 0 0 24px rgba(35, 188, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.22)"
+                    : "inset 0 1px 0 rgba(120, 173, 255, 0.12)",
               }}
             >
               {label}
@@ -328,10 +373,10 @@ function App() {
             style={{
               marginBottom: "14px",
               padding: "12px",
-              background: "#fff1f1",
-              border: "1px solid #f1c4c4",
+              background: "rgba(77, 20, 30, 0.45)",
+              border: "1px solid rgba(255, 99, 123, 0.48)",
               borderRadius: "10px",
-              color: "#8b1e1e",
+              color: "#ffd0d8",
               display: "flex",
               alignItems: "center",
               gap: "8px",
@@ -368,7 +413,7 @@ function App() {
                   }}
                 >
                   <div style={cardStyle}>
-                    <h3 style={{ marginTop: 0, color: "#22365d" }}>
+                    <h3 style={{ marginTop: 0, color: "#eaf3ff" }}>
                       2. Alert triage
                     </h3>
 
@@ -412,10 +457,21 @@ function App() {
                 </div>
 
                 <div style={cardStyle}>
-                  <h3 style={{ marginTop: 0, color: "#22365d" }}>
+                  <h3 style={{ marginTop: 0, color: "#eaf3ff" }}>
                     5. Current upload overview
                   </h3>
-                  <div style={{ height: "260px" }}>
+                  <div
+                    style={{
+                      height: "260px",
+                      borderRadius: "14px",
+                      border: "1px solid rgba(67, 129, 238, 0.34)",
+                      background:
+                        "linear-gradient(165deg, rgba(9, 24, 54, 0.86), rgba(8, 19, 44, 0.82))",
+                      padding: "10px 8px 4px",
+                      boxShadow:
+                        "inset 0 1px 0 rgba(123, 183, 255, 0.08), 0 10px 24px rgba(2, 7, 24, 0.35)",
+                    }}
+                  >
                     <GlobalOverviewChart overviewChartData={overviewChartData} />
                   </div>
                 </div>
@@ -456,11 +512,11 @@ function GlobalOverviewChart({ overviewChartData }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={overviewChartData}>
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis dataKey="label" />
-        <YAxis />
+        <CartesianGrid strokeDasharray="3 3" stroke="rgba(111, 153, 231, 0.22)" />
+        <XAxis dataKey="label" tick={{ fill: "#b8c9e7", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.32)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
+        <YAxis tick={{ fill: "#b8c9e7", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.32)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
         <Tooltip />
-        <Bar dataKey="value" radius={[8, 8, 0, 0]} />
+        <Bar dataKey="value" radius={[8, 8, 0, 0]} fill="#27d3ff" />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -477,67 +533,85 @@ const tableHeaderStyle = {
   position: "sticky",
   top: 0,
   zIndex: 1,
+  color: "#dbe9ff",
+  background: "linear-gradient(180deg, rgba(17, 39, 83, 0.96), rgba(12, 29, 64, 0.95))",
+  borderBottom: "1px solid rgba(73, 131, 236, 0.28)",
 };
 
 const tableCellStyle = {
   padding: "10px 12px",
   verticalAlign: "middle",
+  color: "#d8e6ff",
+  borderBottom: "1px solid rgba(69, 116, 200, 0.2)",
 };
 
 const filterBlockStyle = {
   display: "flex",
   alignItems: "center",
   gap: "8px",
-  border: "1px solid #d9e2ef",
-  background: "#fff",
-  borderRadius: "10px",
+  border: "1px solid rgba(72, 126, 230, 0.42)",
+  background: "rgba(8, 20, 48, 0.9)",
+  borderRadius: "12px",
   padding: "8px 10px",
+  color: "#c8dbff",
 };
 
 const plainInputStyle = {
   border: "none",
   outline: "none",
   background: "transparent",
+  color: "#e8f1ff",
 };
 
 const plainSelectStyle = {
   border: "none",
   outline: "none",
   background: "transparent",
+  color: "#e8f1ff",
 };
 
 const primarySmallButtonStyle = {
   padding: "6px 12px",
-  border: "none",
+  border: "1px solid rgba(70, 131, 242, 0.46)",
   borderRadius: "8px",
-  background: "#0b63ce",
-  color: "white",
+  background: "linear-gradient(135deg, #1294ff, #1fd8ff)",
+  color: "#031733",
+  fontWeight: 700,
   cursor: "pointer",
+  boxShadow: "0 0 18px rgba(39, 211, 255, 0.28)",
 };
 
 const explanationBannerStyle = {
   padding: "12px",
-  background: "#fff8e8",
-  border: "1px solid #f0deb4",
+  background: "rgba(55, 37, 9, 0.45)",
+  border: "1px solid rgba(255, 181, 71, 0.48)",
   borderRadius: "10px",
   marginBottom: "18px",
+  color: "#ffdca1",
 };
 
 const tagStyle = {
   padding: "6px 10px",
   borderRadius: "999px",
-  background: "#eef5ff",
-  border: "1px solid #d8e6ff",
-  color: "#214a8f",
+  background: "rgba(11, 42, 95, 0.7)",
+  border: "1px solid rgba(72, 145, 255, 0.5)",
+  color: "#9bd9ff",
   fontSize: "13px",
 };
 
 const forensicCaseStyle = (label) => ({
-  border: "1px solid #e5e7eb",
-  background: label === "attack" ? "#fff4f4" : "#fff9ef",
+  border:
+    label === "attack"
+      ? "1px solid rgba(255, 93, 117, 0.5)"
+      : "1px solid rgba(255, 181, 71, 0.45)",
+  background:
+    label === "attack"
+      ? "rgba(76, 18, 31, 0.5)"
+      : "rgba(70, 43, 8, 0.46)",
   borderRadius: "12px",
   padding: "14px",
   marginBottom: "12px",
+  boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.04)",
 });
 
 export default App;

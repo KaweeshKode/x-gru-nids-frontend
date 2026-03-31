@@ -1,8 +1,46 @@
+:root {
+  --bg-deep: #050b1f;
+  --bg-mid: #0a1433;
+  --bg-glow: #0d1f48;
+  --surface: rgba(13, 29, 62, 0.78);
+  --surface-strong: rgba(11, 25, 56, 0.95);
+  --border: rgba(57, 103, 191, 0.4);
+  --border-soft: rgba(67, 123, 229, 0.26);
+  --text-primary: #e8f1ff;
+  --text-secondary: #9eb3d4;
+  --accent: #27d3ff;
+  --accent-strong: #1ca8ff;
+  --danger: #ff5a72;
+  --warning: #ffb547;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --space-sm: 10px;
+  --space-md: 16px;
+  --space-lg: 22px;
+  --shadow-soft: 0 16px 34px rgba(2, 7, 24, 0.45);
+  --shadow-glow: 0 0 0 1px rgba(36, 114, 241, 0.22), 0 0 28px rgba(37, 179, 255, 0.18);
+}
+
 #root {
   width: 100%;
   margin: 0;
-  padding: 20px;
+  padding: var(--space-lg);
   box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(1100px 500px at 88% -10%, rgba(22, 125, 242, 0.16), transparent 60%),
+    radial-gradient(700px 420px at 10% 0%, rgba(23, 211, 255, 0.1), transparent 55%),
+    linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 42%, #070f27 100%);
+  color: var(--text-primary);
+}
+
+button,
+input,
+select {
+  font: inherit;
 }
 
 @media (max-width: 768px) {
