@@ -54,12 +54,12 @@ export default function XaiQualityPanel({
         <div style={cardStyle}>
           <h3 style={{ marginTop: 0, marginBottom: "12px", color: "#e2e8f0", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>Explanation quality summary</h3>
           <p style={{ color: "#89a4cb", lineHeight: 1.6, fontSize: "14px", margin: "0 0 16px 0" }}>
-            These metrics help the analyst understand whether local explanations are consistent and dependable.
+            These metrics help assess whether local explanations are consistent and dependable.
             Jaccard measures SHAP-LIME agreement, fidelity reflects how well top features preserve the model decision,
             and stability reflects whether explanations stay similar under small perturbations.
           </p>
           <div style={{ ...explanationBannerStyle, background: "rgba(29, 78, 137, 0.25)", borderColor: "rgba(73, 197, 255, 0.3)", color: "#c7e3ff" }}>
-            Analyst interpretation: {metricDescriptions.forensicTrust}
+            Interpretation: {metricDescriptions.forensicTrust}
           </div>
         </div>
 

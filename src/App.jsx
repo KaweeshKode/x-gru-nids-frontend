@@ -293,11 +293,10 @@ function App() {
             </div>
             <div>
               <h1 style={{ margin: 0, color: "#eaf3ff", letterSpacing: "0.2px", fontSize: "30px", fontWeight: 700 }}>
-                X-GRU SOC Analyst Dashboard
+                X-GRU NIDS
               </h1>
               <p style={{ margin: "6px 0 0", color: "#9ab1d6", fontSize: "14px", lineHeight: 1.5 }}>
-                Triage suspicious traffic, inspect SHAP/LIME reasons, and review
-                forensic trust indicators.
+                Analyze uploaded traffic, SHAP/LIME explanations, and forensic evidence summaries.
               </p>
             </div>
           </div>
@@ -339,7 +338,7 @@ function App() {
           }}
         >
           {[
-            ["triage", "Upload & Triage"],
+            ["triage", "Upload & Analyze"],
             ["trust", "XAI Quality"],
             ["forensic", "Forensic Cases"],
           ].map(([key, label]) => (
@@ -414,7 +413,7 @@ function App() {
                 >
                   <div style={cardStyle}>
                     <h3 style={{ marginTop: 0, marginBottom: "14px", color: "#eaf3ff", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>
-                      2. Alert triage
+                      2. Alert review
                     </h3>
 
                     <AlertFilters

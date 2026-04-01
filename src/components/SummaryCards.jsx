@@ -19,15 +19,25 @@ function MetricCard({ summaryCardStyle, title, value, hint }) {
             ? "rgba(255, 185, 82, 0.46)"
             : isNormal
               ? "rgba(41, 211, 192, 0.5)"
-            : isFocus
-              ? "rgba(73, 197, 255, 0.55)"
-              : summaryCardStyle.border,
+              : isFocus
+                ? "rgba(73, 197, 255, 0.55)"
+                : summaryCardStyle.border,
         boxShadow: isFocus
           ? "0 14px 30px rgba(2, 7, 24, 0.5), inset 0 1px 0 rgba(128, 186, 255, 0.16), 0 0 24px rgba(45, 197, 255, 0.2)"
           : summaryCardStyle.boxShadow,
       }}
     >
-      <div style={{ color: "#9bb2d5", marginBottom: "8px", fontSize: "12px", letterSpacing: "0.45px", textTransform: "uppercase" }}>{title}</div>
+      <div
+        style={{
+          color: "#9bb2d5",
+          marginBottom: "8px",
+          fontSize: "12px",
+          letterSpacing: "0.45px",
+          textTransform: "uppercase",
+        }}
+      >
+        {title}
+      </div>
       <div
         style={{
           fontSize: "30px",
@@ -43,27 +53,62 @@ function MetricCard({ summaryCardStyle, title, value, hint }) {
       >
         {value ?? "—"}
       </div>
-      {hint ? <div style={{ marginTop: "6px", color: "#89a4cb", fontSize: "13px" }}>{hint}</div> : null}
+      {hint ? (
+        <div style={{ marginTop: "6px", color: "#89a4cb", fontSize: "13px" }}>
+          {hint}
+        </div>
+      ) : null}
     </div>
   );
 }
 
 export default function SummaryCards({ summaryCardStyle, summary }) {
-  const counts = summary?.label_counts || { normal: 0, suspicious: 0, attack: 0 };
+  const counts = summary?.label_counts || {
+    normal: 0,
+    suspicious: 0,
+    attack: 0,
+  };
 
   return (
-    <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", marginBottom: "20px" }}>
-      <MetricCard summaryCardStyle={summaryCardStyle} title="Total Rows" value={summary?.total_rows} />
-      <MetricCard summaryCardStyle={summaryCardStyle} title="Sequence Windows" value={summary?.total_windows} />
+    <div
+      style={{
+        display: "flex",
+        gap: "16px",
+        flexWrap: "wrap",
+        marginBottom: "20px",
+      }}
+    >
+      <MetricCard
+        summaryCardStyle={summaryCardStyle}
+        title="Total Rows"
+        value={summary?.total_rows}
+      />
+      <MetricCard
+        summaryCardStyle={summaryCardStyle}
+        title="Sequence Windows"
+        value={summary?.total_windows}
+      />
       <MetricCard
         summaryCardStyle={summaryCardStyle}
         title="Suspicious + Attack"
         value={summary?.suspicious_or_attack_windows}
-        hint="Analyst attention required"
+        hint="Requires attention"
       />
-      <MetricCard summaryCardStyle={summaryCardStyle} title="Normal" value={counts.normal} />
-      <MetricCard summaryCardStyle={summaryCardStyle} title="Suspicious" value={counts.suspicious} />
-      <MetricCard summaryCardStyle={summaryCardStyle} title="Attack" value={counts.attack} />
+      <MetricCard
+        summaryCardStyle={summaryCardStyle}
+        title="Normal"
+        value={counts.normal}
+      />
+      <MetricCard
+        summaryCardStyle={summaryCardStyle}
+        title="Suspicious"
+        value={counts.suspicious}
+      />
+      <MetricCard
+        summaryCardStyle={summaryCardStyle}
+        title="Attack"
+        value={counts.attack}
+      />
     </div>
   );
 }

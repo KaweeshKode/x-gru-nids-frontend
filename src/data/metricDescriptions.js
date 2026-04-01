@@ -12,5 +12,5 @@ export const metricDescriptions = {
   explainedCases:
     "Number of suspicious or attack windows used to compute the current XAI quality summary.",
   forensicTrust:
-    "Higher values generally indicate stronger explanation trust for triage and forensic reporting.",
+    "Higher values generally indicate stronger explanation trust for analysis and forensic reporting.",
 };

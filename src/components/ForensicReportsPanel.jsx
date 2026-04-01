@@ -25,7 +25,7 @@ export default function ForensicReportsPanel({
       <div style={cardStyle}>
         <h3 style={{ marginTop: 0, marginBottom: "12px", color: "#e2e8f0", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>Forensic Cases</h3>
         <p style={{ color: "#94a3b8", marginBottom: 0, fontSize: "14px", lineHeight: 1.5 }}>
-          Upload a CSV to build forensic cases for the current analysis.
+          Upload a CSV to generate forensic case summaries for the current analysis.
         </p>
       </div>
     );
@@ -59,7 +59,7 @@ export default function ForensicReportsPanel({
         </div>
 
         <div style={cardStyle}>
-          <h3 style={{ marginTop: 0, marginBottom: "12px", color: "#e2e8f0", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>Priority forensic cases</h3>
+          <h3 style={{ marginTop: 0, marginBottom: "12px", color: "#e2e8f0", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>Priority cases</h3>
           {forensicCases.length ? (
             <div style={{ maxHeight: "540px", overflow: "auto" }}>
               {forensicCases.map((item) => (
@@ -87,7 +87,7 @@ export default function ForensicReportsPanel({
                   </div>
                   <div style={{ marginBottom: "8px", lineHeight: 1.5, fontSize: "14px", color: "#cbd5e1" }}>{item.plain_language_explanation}</div>
                   <div style={{ color: "#c7e3ff", fontWeight: 600, marginBottom: "6px", fontSize: "13px" }}>
-                    Recommendation: {item.analyst_recommendation}
+                    Suggested action: {item.analyst_recommendation}
                   </div>
                   <div style={{ color: "#94a3b8", fontSize: "13px", lineHeight: 1.4 }}>{item.explanation_quality_summary}</div>
                 </div>

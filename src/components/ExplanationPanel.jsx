@@ -58,7 +58,7 @@ export default function ExplanationPanel({ selectedWindowId, explaining, xaiData
 
       {!selectedWindowId && !explaining && (
         <p style={{ color: "#9ab1d6", marginTop: 0, fontSize: "14px", lineHeight: 1.5 }}>
-          Choose a suspicious or attack window to inspect local SHAP and LIME indicators.
+          Choose a suspicious or attack window to inspect local SHAP and LIME explanations.
         </p>
       )}
 
@@ -77,7 +77,7 @@ export default function ExplanationPanel({ selectedWindowId, explaining, xaiData
           </div>
 
           <div style={{ marginBottom: "22px" }}>
-            <h4 style={{ marginBottom: "10px", color: "#bed6fb", fontSize: "14px", letterSpacing: "0.3px", textTransform: "uppercase" }}>LIME local indicators</h4>
+            <h4 style={{ marginBottom: "10px", color: "#bed6fb", fontSize: "14px", letterSpacing: "0.3px", textTransform: "uppercase" }}>LIME local explanations</h4>
             <div
               style={{
                 borderRadius: "12px",
@@ -118,7 +118,7 @@ export default function ExplanationPanel({ selectedWindowId, explaining, xaiData
           </div>
 
           <div>
-            <h4 style={{ marginBottom: "10px", color: "#bed6fb", fontSize: "14px", letterSpacing: "0.3px", textTransform: "uppercase" }}>SHAP aggregated indicators</h4>
+            <h4 style={{ marginBottom: "10px", color: "#bed6fb", fontSize: "14px", letterSpacing: "0.3px", textTransform: "uppercase" }}>SHAP aggregated explanations</h4>
             <div
               style={{
                 borderRadius: "12px",
