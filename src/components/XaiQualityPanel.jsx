@@ -65,23 +65,42 @@ export default function XaiQualityPanel({
 
         <div style={cardStyle}>
           <h3 style={{ marginTop: 0, marginBottom: "16px", color: "#e2e8f0", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>Forensic trust snapshot</h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart
-              data={[
-                { metric: "Jaccard", value: xaiQuality?.mean_jaccard_similarity || 0 },
-                { metric: "SHAP Fid", value: xaiQuality?.mean_shap_fidelity || 0 },
-                { metric: "LIME Fid", value: xaiQuality?.mean_lime_fidelity || 0 },
-                { metric: "SHAP Stab", value: xaiQuality?.mean_shap_stability || 0 },
-                { metric: "LIME Stab", value: xaiQuality?.mean_lime_stability || 0 },
-              ]}
-            >
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.15)" />
-              <XAxis dataKey="metric" stroke="#64748b" style={{ fontSize: "12px" }} />
-              <YAxis domain={[0, 1]} stroke="#64748b" style={{ fontSize: "12px" }} />
-              <Tooltip contentStyle={{ background: "rgba(15, 23, 42, 0.95)", border: "1px solid rgba(148, 163, 184, 0.3)", borderRadius: "6px", color: "#e2e8f0" }} />
-              <Bar dataKey="value" radius={[8, 8, 0, 0]} fill="#49c5ff" />
-            </BarChart>
-          </ResponsiveContainer>
+          <div
+            style={{
+              borderRadius: "12px",
+              border: "1px solid rgba(67, 129, 238, 0.28)",
+              background: "rgba(7, 18, 41, 0.58)",
+              padding: "10px 8px 6px",
+            }}
+          >
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart
+                data={[
+                  { metric: "Jaccard", value: xaiQuality?.mean_jaccard_similarity || 0 },
+                  { metric: "SHAP Fid", value: xaiQuality?.mean_shap_fidelity || 0 },
+                  { metric: "LIME Fid", value: xaiQuality?.mean_lime_fidelity || 0 },
+                  { metric: "SHAP Stab", value: xaiQuality?.mean_shap_stability || 0 },
+                  { metric: "LIME Stab", value: xaiQuality?.mean_lime_stability || 0 },
+                ]}
+              >
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.15)" />
+                <XAxis dataKey="metric" stroke="#64748b" style={{ fontSize: "12px" }} />
+                <YAxis domain={[0, 1]} stroke="#64748b" style={{ fontSize: "12px" }} />
+                <Tooltip
+                  cursor={{ fill: "rgba(90, 140, 220, 0.12)" }}
+                  contentStyle={{
+                    background: "rgba(9, 18, 40, 0.96)",
+                    border: "1px solid rgba(105, 151, 231, 0.35)",
+                    borderRadius: "10px",
+                    color: "#e2e8f0",
+                    boxShadow: "0 10px 28px rgba(2, 7, 24, 0.45)",
+                  }}
+                  labelStyle={{ color: "#c6d6f2", fontWeight: 600 }}
+                />
+                <Bar dataKey="value" radius={[8, 8, 0, 0]} fill="#49c5ff" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </div>
       </div>
     </>

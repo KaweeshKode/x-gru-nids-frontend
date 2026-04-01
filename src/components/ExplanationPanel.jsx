@@ -13,7 +13,7 @@ import {
 } from "recharts";
 
 const cardStyle = {
-  padding: "18px",
+  padding: "20px",
   borderRadius: "16px",
   border: "1px solid rgba(67, 129, 238, 0.36)",
   background: "linear-gradient(160deg, rgba(11, 28, 63, 0.9), rgba(8, 19, 44, 0.88))",
@@ -22,12 +22,13 @@ const cardStyle = {
 };
 
 const explanationBannerStyle = {
-  padding: "12px",
+  padding: "12px 14px",
   background: "rgba(51, 35, 8, 0.44)",
   border: "1px solid rgba(255, 181, 71, 0.45)",
-  borderRadius: "10px",
+  borderRadius: "12px",
   marginBottom: "18px",
   color: "#ffdca1",
+  lineHeight: 1.5,
 };
 
 function buildSignedChartData(items = []) {
@@ -50,19 +51,19 @@ export default function ExplanationPanel({ selectedWindowId, explaining, xaiData
 
   return (
     <div style={cardStyle}>
-      <h3 style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: 0, color: "#ecf4ff" }}>
+      <h3 style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: 0, marginBottom: "14px", color: "#ecf4ff", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>
         <BarChart2 size={22} color="#28d7ff" />
         3. Alert explanation
       </h3>
 
       {!selectedWindowId && !explaining && (
-        <p style={{ color: "#9ab1d6" }}>
+        <p style={{ color: "#9ab1d6", marginTop: 0, fontSize: "14px", lineHeight: 1.5 }}>
           Choose a suspicious or attack window to inspect local SHAP and LIME indicators.
         </p>
       )}
 
       {explaining && (
-        <p style={{ color: "#9ab1d6" }}>Generating explanation for window #{selectedWindowId}...</p>
+        <p style={{ color: "#9ab1d6", marginTop: 0, fontSize: "14px", lineHeight: 1.5 }}>Generating explanation for window #{selectedWindowId}...</p>
       )}
 
       {xaiData && (
@@ -76,14 +77,31 @@ export default function ExplanationPanel({ selectedWindowId, explaining, xaiData
           </div>
 
           <div style={{ marginBottom: "22px" }}>
-            <h4 style={{ marginBottom: "10px", color: "#bed6fb" }}>LIME local indicators</h4>
-            <ResponsiveContainer width="100%" height={250}>
+            <h4 style={{ marginBottom: "10px", color: "#bed6fb", fontSize: "14px", letterSpacing: "0.3px", textTransform: "uppercase" }}>LIME local indicators</h4>
+            <div
+              style={{
+                borderRadius: "12px",
+                border: "1px solid rgba(67, 129, 238, 0.28)",
+                background: "rgba(7, 18, 41, 0.58)",
+                padding: "10px 8px 6px",
+              }}
+            >
+              <ResponsiveContainer width="100%" height={250}>
               <BarChart data={limeData} layout="vertical" margin={{ top: 10, right: 20, left: 20, bottom: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(111, 153, 231, 0.2)" />
                 <ReferenceLine x={0} stroke="rgba(129, 155, 202, 0.8)" />
                 <XAxis type="number" domain={getSymmetricDomain(limeData)} tick={{ fill: "#adc2e4", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
                 <YAxis dataKey="feature_name" type="category" width={140} tick={{ fill: "#c8daf6", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
                 <Tooltip
+                  cursor={{ fill: "rgba(90, 140, 220, 0.12)" }}
+                  contentStyle={{
+                    background: "rgba(9, 18, 40, 0.96)",
+                    border: "1px solid rgba(105, 151, 231, 0.35)",
+                    borderRadius: "10px",
+                    color: "#e2e8f0",
+                    boxShadow: "0 10px 28px rgba(2, 7, 24, 0.45)",
+                  }}
+                  labelStyle={{ color: "#c6d6f2", fontWeight: 600 }}
                   formatter={(value, name, props) => [
                     Number(value).toFixed(4),
                     props?.payload?.directionLabel || "Contribution",
@@ -95,18 +113,36 @@ export default function ExplanationPanel({ selectedWindowId, explaining, xaiData
                   ))}
                 </Bar>
               </BarChart>
-            </ResponsiveContainer>
+              </ResponsiveContainer>
+            </div>
           </div>
 
           <div>
-            <h4 style={{ marginBottom: "10px", color: "#bed6fb" }}>SHAP aggregated indicators</h4>
-            <ResponsiveContainer width="100%" height={250}>
+            <h4 style={{ marginBottom: "10px", color: "#bed6fb", fontSize: "14px", letterSpacing: "0.3px", textTransform: "uppercase" }}>SHAP aggregated indicators</h4>
+            <div
+              style={{
+                borderRadius: "12px",
+                border: "1px solid rgba(67, 129, 238, 0.28)",
+                background: "rgba(7, 18, 41, 0.58)",
+                padding: "10px 8px 6px",
+              }}
+            >
+              <ResponsiveContainer width="100%" height={250}>
               <BarChart data={shapData} layout="vertical" margin={{ top: 10, right: 20, left: 20, bottom: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(111, 153, 231, 0.2)" />
                 <ReferenceLine x={0} stroke="rgba(129, 155, 202, 0.8)" />
                 <XAxis type="number" domain={getSymmetricDomain(shapData)} tick={{ fill: "#adc2e4", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
                 <YAxis dataKey="feature_name" type="category" width={140} tick={{ fill: "#c8daf6", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
                 <Tooltip
+                  cursor={{ fill: "rgba(90, 140, 220, 0.12)" }}
+                  contentStyle={{
+                    background: "rgba(9, 18, 40, 0.96)",
+                    border: "1px solid rgba(105, 151, 231, 0.35)",
+                    borderRadius: "10px",
+                    color: "#e2e8f0",
+                    boxShadow: "0 10px 28px rgba(2, 7, 24, 0.45)",
+                  }}
+                  labelStyle={{ color: "#c6d6f2", fontWeight: 600 }}
                   formatter={(value, name, props) => [
                     Number(value).toFixed(4),
                     props?.payload?.directionLabel || "Contribution",
@@ -118,7 +154,8 @@ export default function ExplanationPanel({ selectedWindowId, explaining, xaiData
                   ))}
                 </Bar>
               </BarChart>
-            </ResponsiveContainer>
+              </ResponsiveContainer>
+            </div>
           </div>
         </>
       )}

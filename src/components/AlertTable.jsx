@@ -13,9 +13,10 @@ export default function AlertTable({
       style={{
         maxHeight: "620px",
         overflow: "auto",
-        borderRadius: "14px",
+        borderRadius: "12px",
         border: "1px solid rgba(69, 124, 228, 0.3)",
         background: "rgba(8, 18, 42, 0.78)",
+        boxShadow: "inset 0 1px 0 rgba(123, 183, 255, 0.08), 0 10px 24px rgba(2, 7, 24, 0.28)",
       }}
     >
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "14px" }}>
@@ -63,7 +64,7 @@ export default function AlertTable({
                 </td>
                 <td style={tableCellStyle}>{(confidence * 100).toFixed(1)}%</td>
                 <td style={tableCellStyle}>{row.alert_score.toFixed(3)}</td>
-                <td style={tableCellStyle}>
+                <td style={{ ...tableCellStyle, whiteSpace: "nowrap" }}>
                   {row.predicted_label_name !== "normal" ? (
                     <button onClick={() => onExplain(row.window_id)} style={primarySmallButtonStyle}>
                       Explain

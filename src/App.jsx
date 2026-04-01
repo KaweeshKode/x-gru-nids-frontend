@@ -31,8 +31,8 @@ import {
 } from "./services/api";
 
 const cardStyle = {
-  padding: "18px",
-  borderRadius: "18px",
+  padding: "20px",
+  borderRadius: "16px",
   border: "1px solid rgba(70, 123, 224, 0.35)",
   background: "rgba(12, 27, 60, 0.84)",
   boxShadow:
@@ -43,14 +43,14 @@ const cardStyle = {
 
 const summaryCardStyle = {
   ...cardStyle,
-  minWidth: "170px",
+  minWidth: "180px",
   flex: 1,
 };
 
 const tabButtonBase = {
   border: "1px solid rgba(72, 126, 230, 0.38)",
-  borderRadius: "12px",
-  padding: "11px 16px",
+  borderRadius: "10px",
+  padding: "10px 16px",
   background: "rgba(10, 23, 52, 0.82)",
   cursor: "pointer",
   fontWeight: 600,
@@ -251,7 +251,7 @@ function App() {
         background:
           "radial-gradient(1200px 520px at 90% -10%, rgba(18, 121, 250, 0.16), transparent 60%), radial-gradient(760px 420px at 8% 0%, rgba(40, 217, 255, 0.1), transparent 55%), linear-gradient(165deg, #050b1f 0%, #0a1433 45%, #070f27 100%)",
         color: "#e8f1ff",
-        fontFamily: "Arial, sans-serif",
+        fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
       }}
     >
       <div style={{ maxWidth: "1440px", margin: "0 auto", padding: "28px 24px 32px" }}>
@@ -292,10 +292,10 @@ function App() {
               <Activity size={28} color="#27d3ff" />
             </div>
             <div>
-              <h1 style={{ margin: 0, color: "#eaf3ff", letterSpacing: "0.2px" }}>
+              <h1 style={{ margin: 0, color: "#eaf3ff", letterSpacing: "0.2px", fontSize: "30px", fontWeight: 700 }}>
                 X-GRU SOC Analyst Dashboard
               </h1>
-              <p style={{ margin: "4px 0 0", color: "#9ab1d6" }}>
+              <p style={{ margin: "6px 0 0", color: "#9ab1d6", fontSize: "14px", lineHeight: 1.5 }}>
                 Triage suspicious traffic, inspect SHAP/LIME reasons, and review
                 forensic trust indicators.
               </p>
@@ -317,7 +317,7 @@ function App() {
             <div style={{ color: "#9ab1d6", fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
               Model status
             </div>
-            <div style={{ fontWeight: 700, marginTop: "6px", color: "#eef5ff" }}>
+            <div style={{ fontWeight: 700, marginTop: "6px", color: "#eef5ff", fontSize: "14px", lineHeight: 1.4 }}>
               {modelInfo
                 ? `Ready · ${modelInfo.feature_count} features · seq ${modelInfo.sequence_length}`
                 : "Loading model info..."}
@@ -413,7 +413,7 @@ function App() {
                   }}
                 >
                   <div style={cardStyle}>
-                    <h3 style={{ marginTop: 0, color: "#eaf3ff" }}>
+                    <h3 style={{ marginTop: 0, marginBottom: "14px", color: "#eaf3ff", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>
                       2. Alert triage
                     </h3>
 
@@ -457,17 +457,17 @@ function App() {
                 </div>
 
                 <div style={cardStyle}>
-                  <h3 style={{ marginTop: 0, color: "#eaf3ff" }}>
+                  <h3 style={{ marginTop: 0, marginBottom: "14px", color: "#eaf3ff", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>
                     5. Current upload overview
                   </h3>
                   <div
                     style={{
                       height: "260px",
-                      borderRadius: "14px",
+                      borderRadius: "12px",
                       border: "1px solid rgba(67, 129, 238, 0.34)",
                       background:
                         "linear-gradient(165deg, rgba(9, 24, 54, 0.86), rgba(8, 19, 44, 0.82))",
-                      padding: "10px 8px 4px",
+                      padding: "12px 10px 6px",
                       boxShadow:
                         "inset 0 1px 0 rgba(123, 183, 255, 0.08), 0 10px 24px rgba(2, 7, 24, 0.35)",
                     }}
@@ -515,7 +515,17 @@ function GlobalOverviewChart({ overviewChartData }) {
         <CartesianGrid strokeDasharray="3 3" stroke="rgba(111, 153, 231, 0.22)" />
         <XAxis dataKey="label" tick={{ fill: "#b8c9e7", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.32)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
         <YAxis tick={{ fill: "#b8c9e7", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.32)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
-        <Tooltip />
+        <Tooltip
+          cursor={{ fill: "rgba(90, 140, 220, 0.12)" }}
+          contentStyle={{
+            background: "rgba(9, 18, 40, 0.96)",
+            border: "1px solid rgba(105, 151, 231, 0.35)",
+            borderRadius: "10px",
+            color: "#e2e8f0",
+            boxShadow: "0 10px 28px rgba(2, 7, 24, 0.45)",
+          }}
+          labelStyle={{ color: "#c6d6f2", fontWeight: 600 }}
+        />
         <Bar dataKey="value" radius={[8, 8, 0, 0]} fill="#27d3ff" />
       </BarChart>
     </ResponsiveContainer>
@@ -528,32 +538,39 @@ function formatMetric(value) {
 }
 
 const tableHeaderStyle = {
-  padding: "12px",
+  padding: "12px 14px",
   textAlign: "left",
   position: "sticky",
   top: 0,
   zIndex: 1,
   color: "#dbe9ff",
+  fontSize: "12px",
+  letterSpacing: "0.45px",
+  textTransform: "uppercase",
+  fontWeight: 600,
   background: "linear-gradient(180deg, rgba(17, 39, 83, 0.96), rgba(12, 29, 64, 0.95))",
   borderBottom: "1px solid rgba(73, 131, 236, 0.28)",
 };
 
 const tableCellStyle = {
-  padding: "10px 12px",
+  padding: "11px 14px",
   verticalAlign: "middle",
   color: "#d8e6ff",
+  fontSize: "13px",
+  lineHeight: 1.45,
   borderBottom: "1px solid rgba(69, 116, 200, 0.2)",
 };
 
 const filterBlockStyle = {
   display: "flex",
   alignItems: "center",
-  gap: "8px",
+  gap: "10px",
   border: "1px solid rgba(72, 126, 230, 0.42)",
   background: "rgba(8, 20, 48, 0.9)",
-  borderRadius: "12px",
-  padding: "8px 10px",
+  borderRadius: "10px",
+  padding: "9px 12px",
   color: "#c8dbff",
+  minHeight: "40px",
 };
 
 const plainInputStyle = {
@@ -561,6 +578,8 @@ const plainInputStyle = {
   outline: "none",
   background: "transparent",
   color: "#e8f1ff",
+  fontSize: "13px",
+  lineHeight: 1.4,
 };
 
 const plainSelectStyle = {
@@ -568,35 +587,41 @@ const plainSelectStyle = {
   outline: "none",
   background: "transparent",
   color: "#e8f1ff",
+  fontSize: "13px",
+  lineHeight: 1.4,
 };
 
 const primarySmallButtonStyle = {
-  padding: "6px 12px",
+  padding: "7px 12px",
   border: "1px solid rgba(70, 131, 242, 0.46)",
-  borderRadius: "8px",
+  borderRadius: "10px",
   background: "linear-gradient(135deg, #1294ff, #1fd8ff)",
   color: "#031733",
   fontWeight: 700,
+  fontSize: "12px",
+  letterSpacing: "0.35px",
   cursor: "pointer",
   boxShadow: "0 0 18px rgba(39, 211, 255, 0.28)",
 };
 
 const explanationBannerStyle = {
-  padding: "12px",
+  padding: "12px 14px",
   background: "rgba(55, 37, 9, 0.45)",
   border: "1px solid rgba(255, 181, 71, 0.48)",
-  borderRadius: "10px",
+  borderRadius: "12px",
   marginBottom: "18px",
   color: "#ffdca1",
+  lineHeight: 1.5,
 };
 
 const tagStyle = {
-  padding: "6px 10px",
+  padding: "7px 12px",
   borderRadius: "999px",
-  background: "rgba(11, 42, 95, 0.7)",
-  border: "1px solid rgba(72, 145, 255, 0.5)",
-  color: "#9bd9ff",
+  background: "rgba(10, 34, 78, 0.72)",
+  border: "1px solid rgba(73, 140, 242, 0.45)",
+  color: "#b8ddff",
   fontSize: "13px",
+  lineHeight: 1.3,
 };
 
 const forensicCaseStyle = (label) => ({
@@ -613,9 +638,9 @@ const forensicCaseStyle = (label) => ({
         ? "rgba(70, 43, 8, 0.46)"
         : "rgba(7, 60, 70, 0.42)",
   borderRadius: "12px",
-  padding: "14px",
+  padding: "16px",
   marginBottom: "12px",
-  boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.04)",
+  boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(2, 7, 24, 0.28)",
 });
 
 export default App;
