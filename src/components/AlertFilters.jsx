@@ -17,7 +17,7 @@ export default function AlertFilters({
   return (
     <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "18px" }}>
       <div style={filterBlockStyle}>
-        <Filter size={16} color="#7ec8ff" />
+        <Filter size={16} color="#9f8dff" />
         <select value={labelFilter} onChange={(e) => setLabelFilter(e.target.value)} style={{ ...plainSelectStyle, minWidth: "148px" }}>
           <option value="suspicious_attack">Suspicious + attack</option>
           <option value="all">All</option>
@@ -28,7 +28,7 @@ export default function AlertFilters({
       </div>
 
       <div style={filterBlockStyle}>
-        <Search size={16} color="#7ec8ff" />
+        <Search size={16} color="#9f8dff" />
         <input
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}
@@ -38,7 +38,7 @@ export default function AlertFilters({
       </div>
 
       <div style={filterBlockStyle}>
-        <span style={{ fontSize: "12px", letterSpacing: "0.45px", textTransform: "uppercase", color: "#9eb5d7" }}>Min alert</span>
+        <span style={{ fontSize: "12px", letterSpacing: "0.45px", textTransform: "uppercase", color: "#9fb0d9" }}>Min alert</span>
         <input
           type="number"
           min="0"
@@ -51,7 +51,7 @@ export default function AlertFilters({
       </div>
 
       <div style={filterBlockStyle}>
-        <span style={{ fontSize: "12px", letterSpacing: "0.45px", textTransform: "uppercase", color: "#9eb5d7" }}>Sort</span>
+        <span style={{ fontSize: "12px", letterSpacing: "0.45px", textTransform: "uppercase", color: "#9fb0d9" }}>Sort</span>
         <select value={sortMode} onChange={(e) => setSortMode(e.target.value)} style={{ ...plainSelectStyle, minWidth: "132px" }}>
           <option value="severity">Severity</option>
           <option value="alert_score">Alert score</option>

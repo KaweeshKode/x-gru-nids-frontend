@@ -7,10 +7,10 @@ export default function UploadPanel({ cardStyle, file, onFileChange, onUpload, l
       style={{
         ...cardStyle,
         marginBottom: "20px",
-        background: "linear-gradient(165deg, rgba(10, 28, 62, 0.92), rgba(8, 20, 46, 0.88))",
-        border: "1px solid rgba(70, 133, 242, 0.42)",
+        background: "linear-gradient(165deg, rgba(20, 29, 64, 0.92), rgba(14, 20, 46, 0.9))",
+        border: "1px solid rgba(114, 98, 236, 0.42)",
         boxShadow:
-          "0 14px 34px rgba(2, 7, 24, 0.5), inset 0 1px 0 rgba(119, 174, 255, 0.12), 0 0 24px rgba(37, 145, 255, 0.14)",
+          "0 14px 34px rgba(2, 7, 24, 0.5), inset 0 1px 0 rgba(170, 154, 255, 0.13), 0 0 22px rgba(109, 93, 246, 0.18)",
       }}
     >
       <h3 style={{ marginTop: 0, marginBottom: "14px", color: "#ecf4ff", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>1. Upload traffic CSV</h3>
@@ -22,9 +22,9 @@ export default function UploadPanel({ cardStyle, file, onFileChange, onUpload, l
           style={{
             padding: "10px 12px",
             borderRadius: "10px",
-            border: "1px solid rgba(79, 139, 246, 0.44)",
-            background: "rgba(9, 22, 50, 0.8)",
-            color: "#d7e7ff",
+            border: "1px solid rgba(113, 97, 234, 0.44)",
+            background: "rgba(16, 24, 52, 0.84)",
+            color: "#d9e1ff",
             fontSize: "13px",
             minHeight: "40px",
           }}
@@ -34,10 +34,10 @@ export default function UploadPanel({ cardStyle, file, onFileChange, onUpload, l
           disabled={loading}
           style={{
             padding: "10px 18px",
-            border: "1px solid rgba(93, 227, 255, 0.72)",
+            border: "1px solid rgba(136, 119, 255, 0.72)",
             borderRadius: "10px",
-            background: "linear-gradient(135deg, #1da7ff, #2ee2ff)",
-            color: "#031a3a",
+            background: "linear-gradient(135deg, #6d5df6, #5b4df0 72%, #2dd4ff)",
+            color: "#f3efff",
             cursor: "pointer",
             display: "flex",
             alignItems: "center",
@@ -45,7 +45,7 @@ export default function UploadPanel({ cardStyle, file, onFileChange, onUpload, l
             fontWeight: 700,
             fontSize: "13px",
             letterSpacing: "0.3px",
-            boxShadow: "0 0 20px rgba(40, 212, 255, 0.28)",
+            boxShadow: "0 0 22px rgba(109, 93, 246, 0.34)",
           }}
         >
           <Upload size={18} />

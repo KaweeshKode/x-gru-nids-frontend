@@ -13,9 +13,9 @@ import { metricDescriptions } from "../data/metricDescriptions";
 function MetricCard({ summaryCardStyle, title, value, hint }) {
   return (
     <div style={summaryCardStyle}>
-      <div style={{ color: "#9bb2d5", marginBottom: "8px", fontSize: "12px", letterSpacing: "0.45px", textTransform: "uppercase" }}>{title}</div>
+      <div style={{ color: "#aab4e4", marginBottom: "8px", fontSize: "12px", letterSpacing: "0.45px", textTransform: "uppercase" }}>{title}</div>
       <div style={{ fontSize: "28px", fontWeight: 700, color: "#ecf4ff" }}>{value ?? "—"}</div>
-      {hint ? <div style={{ marginTop: "6px", color: "#89a4cb", fontSize: "13px" }}>{hint}</div> : null}
+      {hint ? <div style={{ marginTop: "6px", color: "#96a7d4", fontSize: "13px" }}>{hint}</div> : null}
     </div>
   );
 }
@@ -53,12 +53,12 @@ export default function XaiQualityPanel({
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
         <div style={cardStyle}>
           <h3 style={{ marginTop: 0, marginBottom: "12px", color: "#e2e8f0", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>Explanation quality summary</h3>
-          <p style={{ color: "#89a4cb", lineHeight: 1.6, fontSize: "14px", margin: "0 0 16px 0" }}>
+          <p style={{ color: "#96a7d4", lineHeight: 1.6, fontSize: "14px", margin: "0 0 16px 0" }}>
             These metrics help assess whether local explanations are consistent and dependable.
             Jaccard measures SHAP-LIME agreement, fidelity reflects how well top features preserve the model decision,
             and stability reflects whether explanations stay similar under small perturbations.
           </p>
-          <div style={{ ...explanationBannerStyle, background: "rgba(29, 78, 137, 0.25)", borderColor: "rgba(73, 197, 255, 0.3)", color: "#c7e3ff" }}>
+          <div style={{ ...explanationBannerStyle, background: "rgba(57, 44, 122, 0.28)", borderColor: "rgba(133, 112, 248, 0.36)", color: "#d8ccff" }}>
             Interpretation: {metricDescriptions.forensicTrust}
           </div>
         </div>
@@ -68,8 +68,8 @@ export default function XaiQualityPanel({
           <div
             style={{
               borderRadius: "12px",
-              border: "1px solid rgba(67, 129, 238, 0.28)",
-              background: "rgba(7, 18, 41, 0.58)",
+              border: "1px solid rgba(108, 96, 236, 0.28)",
+              background: "rgba(14, 20, 46, 0.62)",
               padding: "10px 8px 6px",
             }}
           >
@@ -83,21 +83,21 @@ export default function XaiQualityPanel({
                   { metric: "LIME Stab", value: xaiQuality?.mean_lime_stability || 0 },
                 ]}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.15)" />
-                <XAxis dataKey="metric" stroke="#64748b" style={{ fontSize: "12px" }} />
-                <YAxis domain={[0, 1]} stroke="#64748b" style={{ fontSize: "12px" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(151, 140, 238, 0.2)" />
+                <XAxis dataKey="metric" stroke="#8c99c4" style={{ fontSize: "12px" }} />
+                <YAxis domain={[0, 1]} stroke="#8c99c4" style={{ fontSize: "12px" }} />
                 <Tooltip
-                  cursor={{ fill: "rgba(90, 140, 220, 0.12)" }}
+                  cursor={{ fill: "rgba(124, 109, 234, 0.12)" }}
                   contentStyle={{
-                    background: "rgba(9, 18, 40, 0.96)",
-                    border: "1px solid rgba(105, 151, 231, 0.35)",
+                    background: "rgba(14, 20, 46, 0.96)",
+                    border: "1px solid rgba(146, 132, 246, 0.36)",
                     borderRadius: "10px",
                     color: "#e2e8f0",
                     boxShadow: "0 10px 28px rgba(2, 7, 24, 0.45)",
                   }}
-                  labelStyle={{ color: "#c6d6f2", fontWeight: 600 }}
+                  labelStyle={{ color: "#d0d7f7", fontWeight: 600 }}
                 />
-                <Bar dataKey="value" radius={[8, 8, 0, 0]} fill="#49c5ff" />
+                <Bar dataKey="value" radius={[8, 8, 0, 0]} fill="#6d5df6" />
               </BarChart>
             </ResponsiveContainer>
           </div>

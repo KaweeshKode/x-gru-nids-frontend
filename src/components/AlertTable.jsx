@@ -14,9 +14,9 @@ export default function AlertTable({
         maxHeight: "620px",
         overflow: "auto",
         borderRadius: "12px",
-        border: "1px solid rgba(69, 124, 228, 0.3)",
-        background: "rgba(8, 18, 42, 0.78)",
-        boxShadow: "inset 0 1px 0 rgba(123, 183, 255, 0.08), 0 10px 24px rgba(2, 7, 24, 0.28)",
+        border: "1px solid rgba(108, 96, 236, 0.3)",
+        background: "rgba(14, 20, 46, 0.8)",
+        boxShadow: "inset 0 1px 0 rgba(168, 152, 255, 0.1), 0 10px 24px rgba(2, 7, 24, 0.28)",
       }}
     >
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "14px" }}>
@@ -48,7 +48,7 @@ export default function AlertTable({
                       : row.predicted_label_name === "suspicious"
                       ? "rgba(84, 55, 12, 0.42)"
                       : "rgba(8, 58, 69, 0.4)",
-                  borderBottom: "1px solid rgba(69, 116, 200, 0.2)",
+                  borderBottom: "1px solid rgba(106, 94, 232, 0.18)",
                   boxShadow:
                     row.predicted_label_name === "attack"
                       ? "inset 3px 0 0 #ff5a72"
@@ -70,7 +70,7 @@ export default function AlertTable({
                       Explain
                     </button>
                   ) : (
-                    <span style={{ color: "#7f95b8" }}>—</span>
+                    <span style={{ color: "#8f9ec2" }}>—</span>
                   )}
                 </td>
               </tr>

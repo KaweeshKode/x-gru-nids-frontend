@@ -3,9 +3,9 @@ import React from "react";
 function MetricCard({ summaryCardStyle, title, value, hint }) {
   return (
     <div style={summaryCardStyle}>
-      <div style={{ color: "#9bb2d5", marginBottom: "8px", fontSize: "12px", letterSpacing: "0.45px", textTransform: "uppercase" }}>{title}</div>
+      <div style={{ color: "#aab4e4", marginBottom: "8px", fontSize: "12px", letterSpacing: "0.45px", textTransform: "uppercase" }}>{title}</div>
       <div style={{ fontSize: "28px", fontWeight: 700, color: "#ecf4ff" }}>{value ?? "—"}</div>
-      {hint ? <div style={{ marginTop: "6px", color: "#89a4cb", fontSize: "13px" }}>{hint}</div> : null}
+      {hint ? <div style={{ marginTop: "6px", color: "#96a7d4", fontSize: "13px" }}>{hint}</div> : null}
     </div>
   );
 }
@@ -86,7 +86,7 @@ export default function ForensicReportsPanel({
                     Sample row: {item.sample_row_index} · Attack prob: {(item.probability_attack * 100).toFixed(1)}%
                   </div>
                   <div style={{ marginBottom: "8px", lineHeight: 1.5, fontSize: "14px", color: "#cbd5e1" }}>{item.plain_language_explanation}</div>
-                  <div style={{ color: "#c7e3ff", fontWeight: 600, marginBottom: "6px", fontSize: "13px" }}>
+                  <div style={{ color: "#d7ccff", fontWeight: 600, marginBottom: "6px", fontSize: "13px" }}>
                     Suggested action: {item.analyst_recommendation}
                   </div>
                   <div style={{ color: "#94a3b8", fontSize: "13px", lineHeight: 1.4 }}>{item.explanation_quality_summary}</div>

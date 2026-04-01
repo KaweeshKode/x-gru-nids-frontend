@@ -15,10 +15,10 @@ import {
 const cardStyle = {
   padding: "20px",
   borderRadius: "16px",
-  border: "1px solid rgba(67, 129, 238, 0.36)",
-  background: "linear-gradient(160deg, rgba(11, 28, 63, 0.9), rgba(8, 19, 44, 0.88))",
+  border: "1px solid rgba(108, 96, 236, 0.36)",
+  background: "linear-gradient(160deg, rgba(20, 29, 64, 0.9), rgba(14, 20, 46, 0.88))",
   boxShadow:
-    "0 14px 32px rgba(2, 7, 24, 0.48), inset 0 1px 0 rgba(127, 185, 255, 0.1)",
+    "0 14px 32px rgba(2, 7, 24, 0.48), inset 0 1px 0 rgba(170, 154, 255, 0.1)",
 };
 
 const explanationBannerStyle = {
@@ -52,7 +52,7 @@ export default function ExplanationPanel({ selectedWindowId, explaining, xaiData
   return (
     <div style={cardStyle}>
       <h3 style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: 0, marginBottom: "14px", color: "#ecf4ff", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>
-        <BarChart2 size={22} color="#28d7ff" />
+        <BarChart2 size={22} color="#8b5cf6" />
         3. Alert explanation
       </h3>
 
@@ -81,27 +81,27 @@ export default function ExplanationPanel({ selectedWindowId, explaining, xaiData
             <div
               style={{
                 borderRadius: "12px",
-                border: "1px solid rgba(67, 129, 238, 0.28)",
-                background: "rgba(7, 18, 41, 0.58)",
+                border: "1px solid rgba(108, 96, 236, 0.28)",
+                background: "rgba(14, 20, 46, 0.62)",
                 padding: "10px 8px 6px",
               }}
             >
               <ResponsiveContainer width="100%" height={250}>
               <BarChart data={limeData} layout="vertical" margin={{ top: 10, right: 20, left: 20, bottom: 10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(111, 153, 231, 0.2)" />
-                <ReferenceLine x={0} stroke="rgba(129, 155, 202, 0.8)" />
-                <XAxis type="number" domain={getSymmetricDomain(limeData)} tick={{ fill: "#adc2e4", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
-                <YAxis dataKey="feature_name" type="category" width={140} tick={{ fill: "#c8daf6", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(151, 140, 238, 0.2)" />
+                <ReferenceLine x={0} stroke="rgba(160, 144, 236, 0.75)" />
+                <XAxis type="number" domain={getSymmetricDomain(limeData)} tick={{ fill: "#b9c6ea", fontSize: 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} />
+                <YAxis dataKey="feature_name" type="category" width={140} tick={{ fill: "#d0d9f7", fontSize: 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} />
                 <Tooltip
-                  cursor={{ fill: "rgba(90, 140, 220, 0.12)" }}
+                  cursor={{ fill: "rgba(124, 109, 234, 0.12)" }}
                   contentStyle={{
-                    background: "rgba(9, 18, 40, 0.96)",
-                    border: "1px solid rgba(105, 151, 231, 0.35)",
+                    background: "rgba(14, 20, 46, 0.96)",
+                    border: "1px solid rgba(146, 132, 246, 0.36)",
                     borderRadius: "10px",
                     color: "#e2e8f0",
                     boxShadow: "0 10px 28px rgba(2, 7, 24, 0.45)",
                   }}
-                  labelStyle={{ color: "#c6d6f2", fontWeight: 600 }}
+                  labelStyle={{ color: "#d0d7f7", fontWeight: 600 }}
                   formatter={(value, name, props) => [
                     Number(value).toFixed(4),
                     props?.payload?.directionLabel || "Contribution",
@@ -122,27 +122,27 @@ export default function ExplanationPanel({ selectedWindowId, explaining, xaiData
             <div
               style={{
                 borderRadius: "12px",
-                border: "1px solid rgba(67, 129, 238, 0.28)",
-                background: "rgba(7, 18, 41, 0.58)",
+                border: "1px solid rgba(108, 96, 236, 0.28)",
+                background: "rgba(14, 20, 46, 0.62)",
                 padding: "10px 8px 6px",
               }}
             >
               <ResponsiveContainer width="100%" height={250}>
               <BarChart data={shapData} layout="vertical" margin={{ top: 10, right: 20, left: 20, bottom: 10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(111, 153, 231, 0.2)" />
-                <ReferenceLine x={0} stroke="rgba(129, 155, 202, 0.8)" />
-                <XAxis type="number" domain={getSymmetricDomain(shapData)} tick={{ fill: "#adc2e4", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
-                <YAxis dataKey="feature_name" type="category" width={140} tick={{ fill: "#c8daf6", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(151, 140, 238, 0.2)" />
+                <ReferenceLine x={0} stroke="rgba(160, 144, 236, 0.75)" />
+                <XAxis type="number" domain={getSymmetricDomain(shapData)} tick={{ fill: "#b9c6ea", fontSize: 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} />
+                <YAxis dataKey="feature_name" type="category" width={140} tick={{ fill: "#d0d9f7", fontSize: 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} />
                 <Tooltip
-                  cursor={{ fill: "rgba(90, 140, 220, 0.12)" }}
+                  cursor={{ fill: "rgba(124, 109, 234, 0.12)" }}
                   contentStyle={{
-                    background: "rgba(9, 18, 40, 0.96)",
-                    border: "1px solid rgba(105, 151, 231, 0.35)",
+                    background: "rgba(14, 20, 46, 0.96)",
+                    border: "1px solid rgba(146, 132, 246, 0.36)",
                     borderRadius: "10px",
                     color: "#e2e8f0",
                     boxShadow: "0 10px 28px rgba(2, 7, 24, 0.45)",
                   }}
-                  labelStyle={{ color: "#c6d6f2", fontWeight: 600 }}
+                  labelStyle={{ color: "#d0d7f7", fontWeight: 600 }}
                   formatter={(value, name, props) => [
                     Number(value).toFixed(4),
                     props?.payload?.directionLabel || "Contribution",

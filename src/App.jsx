@@ -33,12 +33,12 @@ import {
 const cardStyle = {
   padding: "20px",
   borderRadius: "16px",
-  border: "1px solid rgba(70, 123, 224, 0.35)",
-  background: "rgba(12, 27, 60, 0.84)",
+  border: "1px solid rgba(114, 96, 244, 0.34)",
+  background: "rgba(18, 24, 55, 0.88)",
   boxShadow:
-    "0 14px 34px rgba(2, 7, 24, 0.45), inset 0 1px 0 rgba(123, 181, 255, 0.08)",
+    "0 14px 34px rgba(2, 7, 24, 0.45), inset 0 1px 0 rgba(162, 148, 255, 0.1)",
   backdropFilter: "blur(10px)",
-  color: "#e8f1ff",
+  color: "#eaf2ff",
 };
 
 const summaryCardStyle = {
@@ -48,16 +48,16 @@ const summaryCardStyle = {
 };
 
 const tabButtonBase = {
-  border: "1px solid rgba(72, 126, 230, 0.38)",
+  border: "1px solid rgba(108, 94, 236, 0.38)",
   borderRadius: "10px",
   padding: "10px 16px",
-  background: "rgba(10, 23, 52, 0.82)",
+  background: "rgba(17, 25, 54, 0.86)",
   cursor: "pointer",
   fontWeight: 600,
   fontSize: "13px",
   letterSpacing: "0.2px",
-  color: "#c9ddff",
-  boxShadow: "inset 0 1px 0 rgba(120, 173, 255, 0.12)",
+  color: "#d5dcff",
+  boxShadow: "inset 0 1px 0 rgba(164, 150, 255, 0.14)",
   transition: "all 160ms ease",
 };
 
@@ -249,8 +249,8 @@ function App() {
       style={{
         minHeight: "100vh",
         background:
-          "radial-gradient(1200px 520px at 90% -10%, rgba(18, 121, 250, 0.16), transparent 60%), radial-gradient(760px 420px at 8% 0%, rgba(40, 217, 255, 0.1), transparent 55%), linear-gradient(165deg, #050b1f 0%, #0a1433 45%, #070f27 100%)",
-        color: "#e8f1ff",
+          "radial-gradient(720px 320px at 50% -8%, rgba(109, 93, 246, 0.1), transparent 62%), linear-gradient(165deg, #060816 0%, #0a122b 52%, #0b1430 100%)",
+        color: "#eaf2ff",
         fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
       }}
     >
@@ -265,11 +265,11 @@ function App() {
             flexWrap: "wrap",
             padding: "16px 18px",
             borderRadius: "18px",
-            border: "1px solid rgba(69, 122, 230, 0.36)",
+            border: "1px solid rgba(107, 95, 238, 0.34)",
             background:
-              "linear-gradient(180deg, rgba(10, 24, 55, 0.88), rgba(9, 20, 45, 0.82))",
+              "linear-gradient(180deg, rgba(17, 25, 54, 0.9), rgba(14, 20, 46, 0.84))",
             boxShadow:
-              "0 14px 34px rgba(2, 7, 24, 0.45), inset 0 1px 0 rgba(124, 179, 255, 0.1)",
+              "0 14px 34px rgba(2, 7, 24, 0.45), inset 0 1px 0 rgba(165, 149, 255, 0.12)",
             backdropFilter: "blur(8px)",
           }}
         >
@@ -280,22 +280,22 @@ function App() {
                 height: "52px",
                 borderRadius: "14px",
                 background:
-                  "linear-gradient(145deg, rgba(18, 57, 125, 0.8), rgba(10, 25, 56, 0.9))",
-                border: "1px solid rgba(63, 124, 235, 0.48)",
+                  "linear-gradient(145deg, rgba(86, 75, 220, 0.78), rgba(22, 30, 62, 0.92))",
+                border: "1px solid rgba(126, 106, 246, 0.5)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 boxShadow:
-                  "0 0 0 1px rgba(43, 151, 255, 0.2), 0 0 20px rgba(39, 209, 255, 0.26)",
+                  "0 0 0 1px rgba(121, 103, 242, 0.26), 0 0 22px rgba(139, 92, 246, 0.24)",
               }}
             >
-              <Activity size={28} color="#27d3ff" />
+              <Activity size={28} color="#8b5cf6" />
             </div>
             <div>
               <h1 style={{ margin: 0, color: "#eaf3ff", letterSpacing: "0.2px", fontSize: "30px", fontWeight: 700 }}>
                 X-GRU NIDS
               </h1>
-              <p style={{ margin: "6px 0 0", color: "#9ab1d6", fontSize: "14px", lineHeight: 1.5 }}>
+              <p style={{ margin: "6px 0 0", color: "#9fb0d9", fontSize: "14px", lineHeight: 1.5 }}>
                 Analyze uploaded traffic, SHAP/LIME explanations, and forensic evidence summaries.
               </p>
             </div>
@@ -306,14 +306,14 @@ function App() {
               ...cardStyle,
               padding: "12px 16px",
               minWidth: "240px",
-              border: "1px solid rgba(70, 143, 255, 0.45)",
+              border: "1px solid rgba(124, 103, 243, 0.46)",
               background:
-                "linear-gradient(160deg, rgba(12, 34, 74, 0.92), rgba(9, 22, 50, 0.9))",
+                "linear-gradient(160deg, rgba(26, 33, 72, 0.93), rgba(16, 23, 51, 0.9))",
               boxShadow:
-                "0 14px 30px rgba(2, 7, 24, 0.5), inset 0 1px 0 rgba(125, 184, 255, 0.13), 0 0 26px rgba(39, 149, 255, 0.16)",
+                "0 14px 30px rgba(2, 7, 24, 0.5), inset 0 1px 0 rgba(170, 152, 255, 0.15), 0 0 24px rgba(109, 93, 246, 0.2)",
             }}
           >
-            <div style={{ color: "#9ab1d6", fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+            <div style={{ color: "#9fb0d9", fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
               Model status
             </div>
             <div style={{ fontWeight: 700, marginTop: "6px", color: "#eef5ff", fontSize: "14px", lineHeight: 1.4 }}>
@@ -332,9 +332,9 @@ function App() {
             marginBottom: "20px",
             padding: "8px",
             borderRadius: "14px",
-            border: "1px solid rgba(67, 118, 218, 0.3)",
-            background: "rgba(8, 19, 45, 0.68)",
-            boxShadow: "inset 0 1px 0 rgba(120, 178, 255, 0.08)",
+            border: "1px solid rgba(106, 94, 232, 0.3)",
+            background: "rgba(15, 22, 48, 0.7)",
+            boxShadow: "inset 0 1px 0 rgba(166, 151, 255, 0.1)",
           }}
         >
           {[
@@ -349,17 +349,17 @@ function App() {
                 ...tabButtonBase,
                 background:
                   activeTab === key
-                    ? "linear-gradient(135deg, #28b4ff, #27e2ff)"
-                    : "rgba(10, 23, 52, 0.82)",
-                color: activeTab === key ? "#02132f" : "#c9ddff",
+                    ? "linear-gradient(135deg, #6d5df6, #7c3aed)"
+                    : "rgba(17, 25, 54, 0.86)",
+                color: activeTab === key ? "#f3efff" : "#d5dcff",
                 borderColor:
                   activeTab === key
-                    ? "rgba(96, 224, 255, 0.92)"
-                    : "rgba(72, 126, 230, 0.38)",
+                    ? "rgba(176, 161, 255, 0.92)"
+                    : "rgba(108, 94, 236, 0.38)",
                 boxShadow:
                   activeTab === key
-                    ? "0 0 0 1px rgba(71, 206, 255, 0.52), 0 0 24px rgba(35, 188, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.22)"
-                    : "inset 0 1px 0 rgba(120, 173, 255, 0.12)",
+                    ? "0 0 0 1px rgba(154, 133, 255, 0.5), 0 0 24px rgba(124, 58, 237, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22)"
+                    : "inset 0 1px 0 rgba(164, 150, 255, 0.14)",
               }}
             >
               {label}
@@ -463,12 +463,12 @@ function App() {
                     style={{
                       height: "260px",
                       borderRadius: "12px",
-                      border: "1px solid rgba(67, 129, 238, 0.34)",
+                      border: "1px solid rgba(108, 96, 236, 0.34)",
                       background:
-                        "linear-gradient(165deg, rgba(9, 24, 54, 0.86), rgba(8, 19, 44, 0.82))",
+                        "linear-gradient(165deg, rgba(17, 25, 54, 0.9), rgba(14, 20, 46, 0.84))",
                       padding: "12px 10px 6px",
                       boxShadow:
-                        "inset 0 1px 0 rgba(123, 183, 255, 0.08), 0 10px 24px rgba(2, 7, 24, 0.35)",
+                        "inset 0 1px 0 rgba(165, 149, 255, 0.1), 0 10px 24px rgba(2, 7, 24, 0.35)",
                     }}
                   >
                     <GlobalOverviewChart overviewChartData={overviewChartData} />
@@ -511,21 +511,21 @@ function GlobalOverviewChart({ overviewChartData }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={overviewChartData}>
-        <CartesianGrid strokeDasharray="3 3" stroke="rgba(111, 153, 231, 0.22)" />
-        <XAxis dataKey="label" tick={{ fill: "#b8c9e7", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.32)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
-        <YAxis tick={{ fill: "#b8c9e7", fontSize: 12 }} axisLine={{ stroke: "rgba(111, 153, 231, 0.32)" }} tickLine={{ stroke: "rgba(111, 153, 231, 0.3)" }} />
+        <CartesianGrid strokeDasharray="3 3" stroke="rgba(151, 140, 238, 0.2)" />
+        <XAxis dataKey="label" tick={{ fill: "#bfc7ea", fontSize: 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.28)" }} />
+        <YAxis tick={{ fill: "#bfc7ea", fontSize: 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.28)" }} />
         <Tooltip
-          cursor={{ fill: "rgba(90, 140, 220, 0.12)" }}
+          cursor={{ fill: "rgba(124, 109, 234, 0.12)" }}
           contentStyle={{
-            background: "rgba(9, 18, 40, 0.96)",
-            border: "1px solid rgba(105, 151, 231, 0.35)",
+            background: "rgba(14, 20, 46, 0.96)",
+            border: "1px solid rgba(146, 132, 246, 0.36)",
             borderRadius: "10px",
             color: "#e2e8f0",
             boxShadow: "0 10px 28px rgba(2, 7, 24, 0.45)",
           }}
-          labelStyle={{ color: "#c6d6f2", fontWeight: 600 }}
+          labelStyle={{ color: "#d0d7f7", fontWeight: 600 }}
         />
-        <Bar dataKey="value" radius={[8, 8, 0, 0]} fill="#27d3ff" />
+        <Bar dataKey="value" radius={[8, 8, 0, 0]} fill="#6d5df6" />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -547,8 +547,8 @@ const tableHeaderStyle = {
   letterSpacing: "0.45px",
   textTransform: "uppercase",
   fontWeight: 600,
-  background: "linear-gradient(180deg, rgba(17, 39, 83, 0.96), rgba(12, 29, 64, 0.95))",
-  borderBottom: "1px solid rgba(73, 131, 236, 0.28)",
+  background: "linear-gradient(180deg, rgba(28, 36, 74, 0.96), rgba(20, 28, 58, 0.95))",
+  borderBottom: "1px solid rgba(116, 104, 241, 0.3)",
 };
 
 const tableCellStyle = {
@@ -557,18 +557,18 @@ const tableCellStyle = {
   color: "#d8e6ff",
   fontSize: "13px",
   lineHeight: 1.45,
-  borderBottom: "1px solid rgba(69, 116, 200, 0.2)",
+  borderBottom: "1px solid rgba(108, 96, 230, 0.2)",
 };
 
 const filterBlockStyle = {
   display: "flex",
   alignItems: "center",
   gap: "10px",
-  border: "1px solid rgba(72, 126, 230, 0.42)",
-  background: "rgba(8, 20, 48, 0.9)",
+  border: "1px solid rgba(108, 94, 236, 0.42)",
+  background: "rgba(16, 23, 51, 0.92)",
   borderRadius: "10px",
   padding: "9px 12px",
-  color: "#c8dbff",
+  color: "#d0d9ff",
   minHeight: "40px",
 };
 
@@ -576,7 +576,7 @@ const plainInputStyle = {
   border: "none",
   outline: "none",
   background: "transparent",
-  color: "#e8f1ff",
+  color: "#eaf2ff",
   fontSize: "13px",
   lineHeight: 1.4,
 };
@@ -585,22 +585,22 @@ const plainSelectStyle = {
   border: "none",
   outline: "none",
   background: "transparent",
-  color: "#e8f1ff",
+  color: "#eaf2ff",
   fontSize: "13px",
   lineHeight: 1.4,
 };
 
 const primarySmallButtonStyle = {
   padding: "7px 12px",
-  border: "1px solid rgba(70, 131, 242, 0.46)",
+  border: "1px solid rgba(124, 103, 243, 0.52)",
   borderRadius: "10px",
-  background: "linear-gradient(135deg, #1294ff, #1fd8ff)",
-  color: "#031733",
+  background: "linear-gradient(135deg, #6d5df6, #5b4df0 72%, #2dd4ff)",
+  color: "#f3efff",
   fontWeight: 700,
   fontSize: "12px",
   letterSpacing: "0.35px",
   cursor: "pointer",
-  boxShadow: "0 0 18px rgba(39, 211, 255, 0.28)",
+  boxShadow: "0 0 20px rgba(109, 93, 246, 0.32)",
 };
 
 const explanationBannerStyle = {
@@ -616,9 +616,9 @@ const explanationBannerStyle = {
 const tagStyle = {
   padding: "7px 12px",
   borderRadius: "999px",
-  background: "rgba(10, 34, 78, 0.72)",
-  border: "1px solid rgba(73, 140, 242, 0.45)",
-  color: "#b8ddff",
+  background: "rgba(20, 29, 64, 0.74)",
+  border: "1px solid rgba(113, 98, 236, 0.46)",
+  color: "#ced9ff",
   fontSize: "13px",
   lineHeight: 1.3,
 };

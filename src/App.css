@@ -29,11 +29,16 @@
   box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
 body {
-  background:
-    radial-gradient(1100px 500px at 88% -10%, rgba(22, 125, 242, 0.16), transparent 60%),
-    radial-gradient(700px 420px at 10% 0%, rgba(23, 211, 255, 0.1), transparent 55%),
-    linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 42%, #070f27 100%);
+  background: linear-gradient(165deg, #060816 0%, #0a122b 52%, #0b1430 100%);
   color: var(--text-primary);
 }
 
