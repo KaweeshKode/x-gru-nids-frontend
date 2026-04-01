@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Activity, AlertTriangle } from "lucide-react";
+import { Activity, AlertTriangle, Upload, BarChart3, FileSearch } from "lucide-react";
 import {
   ResponsiveContainer,
   BarChart,
@@ -47,18 +47,58 @@ const summaryCardStyle = {
   flex: 1,
 };
 
-const tabButtonBase = {
+const sidebarNavItemBase = {
   border: "1px solid rgba(108, 94, 236, 0.38)",
   borderRadius: "10px",
-  padding: "10px 16px",
+  padding: "10px 12px",
   background: "rgba(17, 25, 54, 0.86)",
   cursor: "pointer",
   fontWeight: 600,
   fontSize: "13px",
-  letterSpacing: "0.2px",
+  letterSpacing: "0.25px",
   color: "#d5dcff",
   boxShadow: "inset 0 1px 0 rgba(164, 150, 255, 0.14)",
   transition: "all 160ms ease",
+  display: "flex",
+  alignItems: "center",
+  gap: "10px",
+  width: "100%",
+  textAlign: "left",
+};
+
+const stickyBrandStyle = {
+  padding: "12px 14px",
+  borderRadius: "12px",
+  border: "1px solid rgba(108, 96, 236, 0.34)",
+  borderRight: "1px solid rgba(132, 115, 246, 0.38)",
+  background: "linear-gradient(180deg, rgba(16, 23, 51, 0.96), rgba(13, 19, 43, 0.94))",
+  boxShadow: "0 12px 28px rgba(2, 7, 24, 0.42), inset 0 1px 0 rgba(170, 154, 255, 0.12)",
+  display: "flex",
+  alignItems: "center",
+  gap: "10px",
+  marginBottom: "12px",
+  transition: "all 180ms ease-out",
+};
+
+const stickyBrandIconStyle = {
+  width: "40px",
+  height: "40px",
+  borderRadius: "10px",
+  background: "linear-gradient(145deg, rgba(86, 75, 220, 0.78), rgba(22, 30, 62, 0.92))",
+  border: "1px solid rgba(126, 106, 246, 0.5)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  flexShrink: 0,
+  boxShadow: "0 0 0 1px rgba(121, 103, 242, 0.26), 0 0 22px rgba(139, 92, 246, 0.24)",
+};
+
+const stickyBrandTextStyle = {
+  fontSize: "14px",
+  fontWeight: 700,
+  color: "#eaf2ff",
+  letterSpacing: "0.2px",
+  lineHeight: 1.2,
 };
 
 const severityOrder = { attack: 0, suspicious: 1, normal: 2 };
@@ -88,8 +128,24 @@ function App() {
   const [minAlertScore, setMinAlertScore] = useState(0);
   const [sortMode, setSortMode] = useState("severity");
 
+  const [showStickyBrand, setShowStickyBrand] = useState(false);
+
   useEffect(() => {
     loadModel();
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollThreshold = 280;
+      if (window.scrollY > scrollThreshold) {
+        setShowStickyBrand(true);
+      } else {
+        setShowStickyBrand(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const loadModel = async () => {
@@ -244,6 +300,12 @@ function App() {
     { label: "Attack", value: summary?.label_counts?.attack || 0 },
   ];
 
+  const tabItems = [
+    ["triage", "Upload & Analyze", Upload],
+    ["trust", "XAI Quality", BarChart3],
+    ["forensic", "Forensic Cases", FileSearch],
+  ];
+
   return (
     <div
       style={{
@@ -255,138 +317,181 @@ function App() {
       }}
     >
       <div style={{ maxWidth: "1440px", margin: "0 auto", padding: "28px 24px 32px" }}>
-        <header
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "16px",
-            marginBottom: "20px",
-            flexWrap: "wrap",
-            padding: "16px 18px",
-            borderRadius: "18px",
-            border: "1px solid rgba(107, 95, 238, 0.34)",
-            background:
-              "linear-gradient(180deg, rgba(17, 25, 54, 0.9), rgba(14, 20, 46, 0.84))",
-            boxShadow:
-              "0 14px 34px rgba(2, 7, 24, 0.45), inset 0 1px 0 rgba(165, 149, 255, 0.12)",
-            backdropFilter: "blur(8px)",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div
-              style={{
-                width: "52px",
-                height: "52px",
-                borderRadius: "14px",
-                background:
-                  "linear-gradient(145deg, rgba(86, 75, 220, 0.78), rgba(22, 30, 62, 0.92))",
-                border: "1px solid rgba(126, 106, 246, 0.5)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                boxShadow:
-                  "0 0 0 1px rgba(121, 103, 242, 0.26), 0 0 22px rgba(139, 92, 246, 0.24)",
-              }}
-            >
-              <Activity size={28} color="#8b5cf6" />
-            </div>
-            <div>
-              <h1 style={{ margin: 0, color: "#eaf3ff", letterSpacing: "0.2px", fontSize: "30px", fontWeight: 700 }}>
-                X-GRU NIDS
-              </h1>
-              <p style={{ margin: "6px 0 0", color: "#9fb0d9", fontSize: "14px", lineHeight: 1.5 }}>
-                Analyze uploaded traffic, SHAP/LIME explanations, and forensic evidence summaries.
-              </p>
-            </div>
-          </div>
-
-          <div
-            style={{
-              ...cardStyle,
-              padding: "12px 16px",
-              minWidth: "240px",
-              border: "1px solid rgba(124, 103, 243, 0.46)",
-              background:
-                "linear-gradient(160deg, rgba(26, 33, 72, 0.93), rgba(16, 23, 51, 0.9))",
-              boxShadow:
-                "0 14px 30px rgba(2, 7, 24, 0.5), inset 0 1px 0 rgba(170, 152, 255, 0.15), 0 0 24px rgba(109, 93, 246, 0.2)",
-            }}
-          >
-            <div style={{ color: "#9fb0d9", fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-              Model status
-            </div>
-            <div style={{ fontWeight: 700, marginTop: "6px", color: "#eef5ff", fontSize: "14px", lineHeight: 1.4 }}>
-              {modelInfo
-                ? `Ready · ${modelInfo.feature_count} features · seq ${modelInfo.sequence_length}`
-                : "Loading model info..."}
-            </div>
-          </div>
-        </header>
-
         <div
           style={{
             display: "flex",
-            gap: "10px",
+            alignItems: "flex-start",
+            gap: "20px",
             flexWrap: "wrap",
-            marginBottom: "20px",
-            padding: "8px",
-            borderRadius: "14px",
-            border: "1px solid rgba(106, 94, 232, 0.3)",
-            background: "rgba(15, 22, 48, 0.7)",
-            boxShadow: "inset 0 1px 0 rgba(166, 151, 255, 0.1)",
           }}
         >
-          {[
-            ["triage", "Upload & Analyze"],
-            ["trust", "XAI Quality"],
-            ["forensic", "Forensic Cases"],
-          ].map(([key, label]) => (
-            <button
-              key={key}
-              onClick={() => setActiveTab(key)}
-              style={{
-                ...tabButtonBase,
-                background:
-                  activeTab === key
-                    ? "linear-gradient(135deg, #6d5df6, #7c3aed)"
-                    : "rgba(17, 25, 54, 0.86)",
-                color: activeTab === key ? "#f3efff" : "#d5dcff",
-                borderColor:
-                  activeTab === key
-                    ? "rgba(176, 161, 255, 0.92)"
-                    : "rgba(108, 94, 236, 0.38)",
-                boxShadow:
-                  activeTab === key
-                    ? "0 0 0 1px rgba(154, 133, 255, 0.5), 0 0 24px rgba(124, 58, 237, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22)"
-                    : "inset 0 1px 0 rgba(164, 150, 255, 0.14)",
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-        {error && (
           <div
             style={{
-              marginBottom: "14px",
-              padding: "12px",
-              background: "rgba(77, 20, 30, 0.45)",
-              border: "1px solid rgba(255, 99, 123, 0.48)",
-              borderRadius: "10px",
-              color: "#ffd0d8",
+              flex: "0 0 244px",
+              alignSelf: "stretch",
               display: "flex",
-              alignItems: "center",
-              gap: "8px",
+              flexDirection: "column",
+              gap: "12px",
             }}
           >
-            <AlertTriangle size={18} />
-            {error}
-          </div>
-        )}
+            {showStickyBrand && (
+              <div
+                style={{
+                  ...stickyBrandStyle,
+                  position: "sticky",
+                  top: "24px",
+                  marginTop: "10px",
+                  opacity: showStickyBrand ? 1 : 0,
+                  transform: showStickyBrand ? "translateY(0)" : "translateY(-8px)",
+                }}
+              >
+                <div style={stickyBrandIconStyle}>
+                  <Activity size={20} color="#8b5cf6" />
+                </div>
+                <div style={stickyBrandTextStyle}>X-GRU NIDS</div>
+              </div>
+            )}
 
-        {activeTab === "triage" && (
+            <aside
+              style={{
+                flex: "0 0 auto",
+                position: "sticky",
+                top: showStickyBrand ? "calc(24px + 85px)" : "24px",
+                padding: "14px",
+                borderRadius: "16px",
+                border: "1px solid rgba(108, 96, 236, 0.34)",
+                borderRight: "1px solid rgba(132, 115, 246, 0.38)",
+                background: "linear-gradient(180deg, rgba(16, 23, 51, 0.96), rgba(13, 19, 43, 0.94))",
+                boxShadow: "0 12px 28px rgba(2, 7, 24, 0.42), inset 0 1px 0 rgba(170, 154, 255, 0.12)",
+              }}
+            >
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                {tabItems.map(([key, label, Icon]) => (
+                  <button
+                    key={key}
+                    onClick={() => setActiveTab(key)}
+                    style={{
+                      ...sidebarNavItemBase,
+                      background:
+                        activeTab === key
+                          ? "linear-gradient(135deg, rgba(109, 93, 246, 0.24), rgba(124, 58, 237, 0.18))"
+                          : "rgba(17, 25, 54, 0.82)",
+                      color: activeTab === key ? "#ece6ff" : "#d5dcff",
+                      borderColor:
+                        activeTab === key
+                          ? "rgba(160, 141, 252, 0.7)"
+                          : "rgba(108, 94, 236, 0.36)",
+                      boxShadow:
+                        activeTab === key
+                          ? "0 0 0 1px rgba(147, 129, 248, 0.24), 0 6px 16px rgba(39, 25, 90, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16)"
+                          : "inset 0 1px 0 rgba(164, 150, 255, 0.12)",
+                    }}
+                  >
+                    {React.createElement(Icon, {
+                      size: 16,
+                      color: activeTab === key ? "#e7deff" : "#9fb0d9",
+                    })}
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </aside>
+          </div>
+
+          <div style={{ flex: "1 1 920px", minWidth: 0 }}>
+            <header
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "16px",
+                marginBottom: "20px",
+                flexWrap: "wrap",
+                padding: "16px 18px",
+                borderRadius: "18px",
+                border: "1px solid rgba(107, 95, 238, 0.34)",
+                background:
+                  "linear-gradient(180deg, rgba(17, 25, 54, 0.9), rgba(14, 20, 46, 0.84))",
+                boxShadow:
+                  "0 14px 34px rgba(2, 7, 24, 0.45), inset 0 1px 0 rgba(165, 149, 255, 0.12)",
+                backdropFilter: "blur(8px)",
+                opacity: showStickyBrand ? 0 : 1,
+                transform: showStickyBrand ? "translateY(-20px)" : "translateY(0)",
+                transition: "opacity 240ms ease, transform 240ms ease",
+                pointerEvents: showStickyBrand ? "none" : "auto",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                <div
+                  style={{
+                    width: "52px",
+                    height: "52px",
+                    borderRadius: "14px",
+                    background:
+                      "linear-gradient(145deg, rgba(86, 75, 220, 0.78), rgba(22, 30, 62, 0.92))",
+                    border: "1px solid rgba(126, 106, 246, 0.5)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    boxShadow:
+                      "0 0 0 1px rgba(121, 103, 242, 0.26), 0 0 22px rgba(139, 92, 246, 0.24)",
+                  }}
+                >
+                  <Activity size={28} color="#8b5cf6" />
+                </div>
+                <div>
+                  <h1 style={{ margin: 0, color: "#eaf3ff", letterSpacing: "0.2px", fontSize: "30px", fontWeight: 700 }}>
+                    X-GRU NIDS
+                  </h1>
+                  <p style={{ margin: "6px 0 0", color: "#9fb0d9", fontSize: "14px", lineHeight: 1.5 }}>
+                    Analyze uploaded traffic, SHAP/LIME explanations, and forensic evidence summaries.
+                  </p>
+                </div>
+              </div>
+
+              <div
+                style={{
+                  ...cardStyle,
+                  padding: "12px 16px",
+                  minWidth: "240px",
+                  border: "1px solid rgba(124, 103, 243, 0.46)",
+                  background:
+                    "linear-gradient(160deg, rgba(26, 33, 72, 0.93), rgba(16, 23, 51, 0.9))",
+                  boxShadow:
+                    "0 14px 30px rgba(2, 7, 24, 0.5), inset 0 1px 0 rgba(170, 152, 255, 0.15), 0 0 24px rgba(109, 93, 246, 0.2)",
+                }}
+              >
+                <div style={{ color: "#9fb0d9", fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                  Model status
+                </div>
+                <div style={{ fontWeight: 700, marginTop: "6px", color: "#eef5ff", fontSize: "14px", lineHeight: 1.4 }}>
+                  {modelInfo
+                    ? `Ready · ${modelInfo.feature_count} features · seq ${modelInfo.sequence_length}`
+                    : "Loading model info..."}
+                </div>
+              </div>
+            </header>
+
+            {error && (
+              <div
+                style={{
+                  marginBottom: "14px",
+                  padding: "12px",
+                  background: "rgba(77, 20, 30, 0.45)",
+                  border: "1px solid rgba(255, 99, 123, 0.48)",
+                  borderRadius: "10px",
+                  color: "#ffd0d8",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                }}
+              >
+                <AlertTriangle size={18} />
+                {error}
+              </div>
+            )}
+
+            {activeTab === "triage" && (
           <>
             <UploadPanel
               cardStyle={cardStyle}
@@ -479,29 +584,31 @@ function App() {
           </>
         )}
 
-        {activeTab === "trust" && (
-          <XaiQualityPanel
-            summary={summary}
-            xaiQuality={xaiQuality}
-            cardStyle={cardStyle}
-            summaryCardStyle={summaryCardStyle}
-            explanationBannerStyle={explanationBannerStyle}
-            formatMetric={formatMetric}
-          />
-        )}
+            {activeTab === "trust" && (
+              <XaiQualityPanel
+                summary={summary}
+                xaiQuality={xaiQuality}
+                cardStyle={cardStyle}
+                summaryCardStyle={summaryCardStyle}
+                explanationBannerStyle={explanationBannerStyle}
+                formatMetric={formatMetric}
+              />
+            )}
 
-        {activeTab === "forensic" && (
-          <ForensicReportsPanel
-            summary={summary}
-            forensicSummary={forensicSummary}
-            forensicCases={forensicCases}
-            summaryCardStyle={summaryCardStyle}
-            cardStyle={cardStyle}
-            tagStyle={tagStyle}
-            forensicCaseStyle={forensicCaseStyle}
-            formatMetric={formatMetric}
-          />
-        )}
+            {activeTab === "forensic" && (
+              <ForensicReportsPanel
+                summary={summary}
+                forensicSummary={forensicSummary}
+                forensicCases={forensicCases}
+                summaryCardStyle={summaryCardStyle}
+                cardStyle={cardStyle}
+                tagStyle={tagStyle}
+                forensicCaseStyle={forensicCaseStyle}
+                formatMetric={formatMetric}
+              />
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
