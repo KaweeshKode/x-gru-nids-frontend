@@ -27,6 +27,8 @@ export default function XaiQualityPanel({
   summaryCardStyle,
   explanationBannerStyle,
   formatMetric,
+  isMobile,
+  isTablet,
 }) {
   if (!summary) {
     return (
@@ -50,7 +52,7 @@ export default function XaiQualityPanel({
         <MetricCard summaryCardStyle={summaryCardStyle} title="Explained Cases" value={xaiQuality?.explained_case_count ?? "—"} hint={metricDescriptions.explainedCases} />
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: isTablet ? "1fr" : "1fr 1fr", gap: "20px" }}>
         <div style={cardStyle}>
           <h3 style={{ marginTop: 0, marginBottom: "12px", color: "#e2e8f0", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>Explanation quality summary</h3>
           <p style={{ color: "#96a7d4", lineHeight: 1.6, fontSize: "14px", margin: "0 0 16px 0" }}>
@@ -73,7 +75,7 @@ export default function XaiQualityPanel({
               padding: "10px 8px 6px",
             }}
           >
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer width="100%" height={isMobile ? 250 : 300}>
               <BarChart
                 data={[
                   { metric: "Jaccard", value: xaiQuality?.mean_jaccard_similarity || 0 },

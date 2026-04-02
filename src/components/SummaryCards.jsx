@@ -1,6 +1,6 @@
 import React from "react";
 
-function MetricCard({ summaryCardStyle, title, value, hint }) {
+function MetricCard({ summaryCardStyle, title, value, hint, isMobile }) {
   const isAttack = title === "Attack";
   const isSuspicious = title === "Suspicious";
   const isNormal = title === "Normal";
@@ -10,6 +10,8 @@ function MetricCard({ summaryCardStyle, title, value, hint }) {
     <div
       style={{
         ...summaryCardStyle,
+        minWidth: isMobile ? "calc(50% - 8px)" : summaryCardStyle.minWidth,
+        flex: isMobile ? "1 1 calc(50% - 8px)" : summaryCardStyle.flex,
         background: isFocus
           ? "linear-gradient(165deg, rgba(12, 39, 83, 0.95), rgba(8, 24, 55, 0.9))"
           : summaryCardStyle.background,
@@ -62,7 +64,7 @@ function MetricCard({ summaryCardStyle, title, value, hint }) {
   );
 }
 
-export default function SummaryCards({ summaryCardStyle, summary }) {
+export default function SummaryCards({ summaryCardStyle, summary, isMobile }) {
   const counts = summary?.label_counts || {
     normal: 0,
     suspicious: 0,
@@ -70,45 +72,98 @@ export default function SummaryCards({ summaryCardStyle, summary }) {
   };
 
   return (
-    <div
-      style={{
-        display: "flex",
-        gap: "16px",
-        flexWrap: "wrap",
-        marginBottom: "20px",
-      }}
-    >
-      <MetricCard
-        summaryCardStyle={summaryCardStyle}
-        title="Total Rows"
-        value={summary?.total_rows}
-      />
-      <MetricCard
-        summaryCardStyle={summaryCardStyle}
-        title="Sequence Windows"
-        value={summary?.total_windows}
-      />
-      <MetricCard
-        summaryCardStyle={summaryCardStyle}
-        title="Suspicious + Attack"
-        value={summary?.suspicious_or_attack_windows}
-        hint="Requires attention"
-      />
-      <MetricCard
-        summaryCardStyle={summaryCardStyle}
-        title="Normal"
-        value={counts.normal}
-      />
-      <MetricCard
-        summaryCardStyle={summaryCardStyle}
-        title="Suspicious"
-        value={counts.suspicious}
-      />
-      <MetricCard
-        summaryCardStyle={summaryCardStyle}
-        title="Attack"
-        value={counts.attack}
-      />
+    <div style={{ marginBottom: "20px" }}>
+      {isMobile ? (
+        <div
+          style={{
+            display: "flex",
+            gap: "16px",
+            flexWrap: "wrap",
+          }}
+        >
+          <MetricCard
+            summaryCardStyle={summaryCardStyle}
+            isMobile={isMobile}
+            title="Total Rows"
+            value={summary?.total_rows}
+          />
+          <MetricCard
+            summaryCardStyle={summaryCardStyle}
+            isMobile={isMobile}
+            title="Sequence Windows"
+            value={summary?.total_windows}
+          />
+          <MetricCard
+            summaryCardStyle={summaryCardStyle}
+            isMobile={isMobile}
+            title="Suspicious + Attack"
+            value={summary?.suspicious_or_attack_windows}
+            hint="Requires attention"
+          />
+          <MetricCard
+            summaryCardStyle={summaryCardStyle}
+            isMobile={isMobile}
+            title="Normal"
+            value={counts.normal}
+          />
+          <MetricCard
+            summaryCardStyle={summaryCardStyle}
+            isMobile={isMobile}
+            title="Suspicious"
+            value={counts.suspicious}
+          />
+          <MetricCard
+            summaryCardStyle={summaryCardStyle}
+            isMobile={isMobile}
+            title="Attack"
+            value={counts.attack}
+          />
+        </div>
+      ) : (
+        <div style={{ display: "grid", gap: "16px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "16px" }}>
+            <MetricCard
+              summaryCardStyle={summaryCardStyle}
+              isMobile={isMobile}
+              title="Total Rows"
+              value={summary?.total_rows}
+            />
+            <MetricCard
+              summaryCardStyle={summaryCardStyle}
+              isMobile={isMobile}
+              title="Sequence Windows"
+              value={summary?.total_windows}
+            />
+            <MetricCard
+              summaryCardStyle={summaryCardStyle}
+              isMobile={isMobile}
+              title="Suspicious + Attack"
+              value={summary?.suspicious_or_attack_windows}
+              hint="Requires attention"
+            />
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "16px" }}>
+            <MetricCard
+              summaryCardStyle={summaryCardStyle}
+              isMobile={isMobile}
+              title="Normal"
+              value={counts.normal}
+            />
+            <MetricCard
+              summaryCardStyle={summaryCardStyle}
+              isMobile={isMobile}
+              title="Suspicious"
+              value={counts.suspicious}
+            />
+            <MetricCard
+              summaryCardStyle={summaryCardStyle}
+              isMobile={isMobile}
+              title="Attack"
+              value={counts.attack}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

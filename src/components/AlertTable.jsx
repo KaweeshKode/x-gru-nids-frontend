@@ -7,19 +7,21 @@ export default function AlertTable({
   tableHeaderStyle,
   tableCellStyle,
   primarySmallButtonStyle,
+  isMobile,
 }) {
   return (
     <div
       style={{
         maxHeight: "620px",
-        overflow: "auto",
+        overflowY: "auto",
+        overflowX: isMobile ? "auto" : "hidden",
         borderRadius: "12px",
         border: "1px solid rgba(108, 96, 236, 0.3)",
         background: "rgba(14, 20, 46, 0.8)",
         boxShadow: "inset 0 1px 0 rgba(168, 152, 255, 0.1), 0 10px 24px rgba(2, 7, 24, 0.28)",
       }}
     >
-      <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "14px" }}>
+      <table style={{ width: "100%", minWidth: isMobile ? "720px" : "100%", borderCollapse: "collapse", fontSize: "14px", tableLayout: "fixed" }}>
         <thead>
           <tr style={{ background: "transparent" }}>
             <th style={tableHeaderStyle}>Window</th>
@@ -57,13 +59,13 @@ export default function AlertTable({
                         : "inset 3px 0 0 #29d3c0",
                 }}
               >
-                <td style={tableCellStyle}>#{row.window_id}</td>
-                <td style={tableCellStyle}>{row.last_row_id}</td>
+                <td style={{ ...tableCellStyle, whiteSpace: "nowrap" }}>#{row.window_id}</td>
+                <td style={{ ...tableCellStyle, whiteSpace: "nowrap" }}>{row.last_row_id}</td>
                 <td style={tableCellStyle}>
                   <StatusBadge label={row.predicted_label_name} />
                 </td>
-                <td style={tableCellStyle}>{(confidence * 100).toFixed(1)}%</td>
-                <td style={tableCellStyle}>{row.alert_score.toFixed(3)}</td>
+                <td style={{ ...tableCellStyle, whiteSpace: "nowrap" }}>{(confidence * 100).toFixed(1)}%</td>
+                <td style={{ ...tableCellStyle, whiteSpace: "nowrap" }}>{row.alert_score.toFixed(3)}</td>
                 <td style={{ ...tableCellStyle, whiteSpace: "nowrap" }}>
                   {row.predicted_label_name !== "normal" ? (
                     <button onClick={() => onExplain(row.window_id)} style={primarySmallButtonStyle}>

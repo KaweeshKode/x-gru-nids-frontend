@@ -12,7 +12,7 @@ import {
   ReferenceLine,
 } from "recharts";
 
-const cardStyle = {
+const defaultCardStyle = {
   padding: "20px",
   borderRadius: "16px",
   border: "1px solid rgba(108, 96, 236, 0.36)",
@@ -21,7 +21,7 @@ const cardStyle = {
     "0 14px 32px rgba(2, 7, 24, 0.48), inset 0 1px 0 rgba(170, 154, 255, 0.1)",
 };
 
-const explanationBannerStyle = {
+const defaultExplanationBannerStyle = {
   padding: "12px 14px",
   background: "rgba(51, 35, 8, 0.44)",
   border: "1px solid rgba(255, 181, 71, 0.45)",
@@ -45,12 +45,20 @@ function getSymmetricDomain(items = []) {
   return [-maxAbs, maxAbs];
 }
 
-export default function ExplanationPanel({ selectedWindowId, explaining, xaiData }) {
+export default function ExplanationPanel({ selectedWindowId, explaining, xaiData, isMobile, cardStyle, explanationBannerStyle }) {
   const limeData = buildSignedChartData(xaiData?.lime_weights || []);
   const shapData = buildSignedChartData(xaiData?.shap_weights || []);
 
   return (
-    <div style={cardStyle}>
+    <div
+      style={{
+        ...(cardStyle || defaultCardStyle),
+        width: "100%",
+        minWidth: 0,
+        boxSizing: "border-box",
+        alignSelf: "stretch",
+      }}
+    >
       <h3 style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: 0, marginBottom: "14px", color: "#ecf4ff", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>
         <BarChart2 size={22} color="#8b5cf6" />
         3. Alert explanation
@@ -68,7 +76,7 @@ export default function ExplanationPanel({ selectedWindowId, explaining, xaiData
 
       {xaiData && (
         <>
-          <div style={explanationBannerStyle}>
+          <div style={explanationBannerStyle || defaultExplanationBannerStyle}>
             <strong>Window #{xaiData.window_id}</strong> was predicted as{" "}
             <strong>{xaiData.predicted_label_name}</strong>.
             <div style={{ marginTop: "6px", fontSize: "13px", color: "#f2d39a" }}>
@@ -86,12 +94,12 @@ export default function ExplanationPanel({ selectedWindowId, explaining, xaiData
                 padding: "10px 8px 6px",
               }}
             >
-              <ResponsiveContainer width="100%" height={250}>
-              <BarChart data={limeData} layout="vertical" margin={{ top: 10, right: 20, left: 20, bottom: 10 }}>
+              <ResponsiveContainer width="100%" height={isMobile ? 220 : 250}>
+              <BarChart data={limeData} layout="vertical" margin={{ top: 10, right: isMobile ? 8 : 20, left: isMobile ? 8 : 20, bottom: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(151, 140, 238, 0.2)" />
                 <ReferenceLine x={0} stroke="rgba(160, 144, 236, 0.75)" />
                 <XAxis type="number" domain={getSymmetricDomain(limeData)} tick={{ fill: "#b9c6ea", fontSize: 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} />
-                <YAxis dataKey="feature_name" type="category" width={140} tick={{ fill: "#d0d9f7", fontSize: 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} />
+                <YAxis dataKey="feature_name" type="category" width={isMobile ? 98 : 140} tick={{ fill: "#d0d9f7", fontSize: isMobile ? 11 : 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} />
                 <Tooltip
                   cursor={{ fill: "rgba(124, 109, 234, 0.12)" }}
                   contentStyle={{
@@ -127,12 +135,12 @@ export default function ExplanationPanel({ selectedWindowId, explaining, xaiData
                 padding: "10px 8px 6px",
               }}
             >
-              <ResponsiveContainer width="100%" height={250}>
-              <BarChart data={shapData} layout="vertical" margin={{ top: 10, right: 20, left: 20, bottom: 10 }}>
+              <ResponsiveContainer width="100%" height={isMobile ? 220 : 250}>
+              <BarChart data={shapData} layout="vertical" margin={{ top: 10, right: isMobile ? 8 : 20, left: isMobile ? 8 : 20, bottom: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(151, 140, 238, 0.2)" />
                 <ReferenceLine x={0} stroke="rgba(160, 144, 236, 0.75)" />
                 <XAxis type="number" domain={getSymmetricDomain(shapData)} tick={{ fill: "#b9c6ea", fontSize: 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} />
-                <YAxis dataKey="feature_name" type="category" width={140} tick={{ fill: "#d0d9f7", fontSize: 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} />
+                <YAxis dataKey="feature_name" type="category" width={isMobile ? 98 : 140} tick={{ fill: "#d0d9f7", fontSize: isMobile ? 11 : 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} />
                 <Tooltip
                   cursor={{ fill: "rgba(124, 109, 234, 0.12)" }}
                   contentStyle={{

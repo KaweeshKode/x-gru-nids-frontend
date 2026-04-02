@@ -1,7 +1,7 @@
 import React from "react";
 import { Upload } from "lucide-react";
 
-export default function UploadPanel({ cardStyle, file, onFileChange, onUpload, loading }) {
+export default function UploadPanel({ cardStyle, file, onFileChange, onUpload, loading, isMobile }) {
   return (
     <div
       style={{
@@ -27,6 +27,10 @@ export default function UploadPanel({ cardStyle, file, onFileChange, onUpload, l
             color: "#d9e1ff",
             fontSize: "13px",
             minHeight: "40px",
+            minWidth: isMobile ? "100%" : "260px",
+            width: isMobile ? "100%" : "auto",
+            flex: isMobile ? "1 1 100%" : "1 1 320px",
+            boxSizing: "border-box",
           }}
         />
         <button
@@ -41,17 +45,33 @@ export default function UploadPanel({ cardStyle, file, onFileChange, onUpload, l
             cursor: "pointer",
             display: "flex",
             alignItems: "center",
+            justifyContent: "center",
             gap: "8px",
             fontWeight: 700,
             fontSize: "13px",
             letterSpacing: "0.3px",
             boxShadow: "0 0 22px rgba(109, 93, 246, 0.34)",
+            minHeight: "40px",
+            width: isMobile ? "100%" : "auto",
+            flex: isMobile ? "1 1 100%" : "0 0 auto",
           }}
         >
           <Upload size={18} />
           {loading ? "Analyzing..." : "Run analysis"}
         </button>
-        {file && <span style={{ color: "#a6bfdf", fontSize: "13px", lineHeight: 1.4 }}>Selected file: {file.name}</span>}
+        {file && (
+          <span
+            style={{
+              color: "#a6bfdf",
+              fontSize: "13px",
+              lineHeight: 1.4,
+              width: "100%",
+              overflowWrap: "anywhere",
+            }}
+          >
+            Selected file: {file.name}
+          </span>
+        )}
       </div>
     </div>
   );

@@ -27,7 +27,7 @@ function EmptyStateCard({ title, message }) {
   );
 }
 
-export default function GlobalInsightsPanel({ summary, globalXai }) {
+export default function GlobalInsightsPanel({ summary, globalXai, isMobile }) {
   if (!summary) {
     return (
       <EmptyStateCard
@@ -57,15 +57,15 @@ export default function GlobalInsightsPanel({ summary, globalXai }) {
               padding: "10px 8px 6px",
             }}
           >
-            <ResponsiveContainer width="100%" height={420}>
+            <ResponsiveContainer width="100%" height={isMobile ? 340 : 420}>
               <BarChart
                 data={[...globalXai.base_features].reverse()}
                 layout="vertical"
-                margin={{ top: 10, right: 20, left: 20, bottom: 10 }}
+                margin={{ top: 10, right: isMobile ? 8 : 20, left: isMobile ? 8 : 20, bottom: 10 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(151, 140, 238, 0.2)" />
                 <XAxis type="number" tick={{ fill: "#b9c6ea", fontSize: 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} />
-                <YAxis dataKey="feature_name" type="category" width={140} tick={{ fill: "#d0d9f7", fontSize: 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} />
+                <YAxis dataKey="feature_name" type="category" width={isMobile ? 98 : 140} tick={{ fill: "#d0d9f7", fontSize: isMobile ? 11 : 12 }} axisLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} tickLine={{ stroke: "rgba(151, 140, 238, 0.3)" }} />
                 <Tooltip
                   cursor={{ fill: "rgba(124, 109, 234, 0.12)" }}
                   contentStyle={{

@@ -19,6 +19,8 @@ export default function ForensicReportsPanel({
   tagStyle,
   forensicCaseStyle,
   formatMetric,
+  isMobile,
+  isTablet,
 }) {
   if (!summary) {
     return (
@@ -42,7 +44,7 @@ export default function ForensicReportsPanel({
         <MetricCard summaryCardStyle={summaryCardStyle} title="LIME Stability" value={formatMetric(forensicSummary?.mean_lime_stability)} />
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "0.75fr 1.25fr", gap: "20px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: isTablet ? "1fr" : "0.75fr 1.25fr", gap: "20px" }}>
         <div style={cardStyle}>
           <h3 style={{ marginTop: 0, marginBottom: "12px", color: "#e2e8f0", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>Top shared indicators</h3>
           {forensicSummary?.top_shared_indicators?.length ? (
@@ -61,7 +63,7 @@ export default function ForensicReportsPanel({
         <div style={cardStyle}>
           <h3 style={{ marginTop: 0, marginBottom: "12px", color: "#e2e8f0", fontSize: "18px", fontWeight: 600, letterSpacing: "0.3px" }}>Priority cases</h3>
           {forensicCases.length ? (
-            <div style={{ maxHeight: "540px", overflow: "auto" }}>
+            <div style={{ maxHeight: isMobile ? "420px" : "540px", overflow: "auto" }}>
               {forensicCases.map((item) => (
                 <div key={item.case_id} style={forensicCaseStyle(item.predicted_label_name)}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", marginBottom: "8px", flexWrap: "wrap" }}>
